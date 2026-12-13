@@ -17,7 +17,8 @@ sys.path[:0] = [str(LAB), str(BOOK / 'examples')]
 
 from acceptance import correct_answer, protocol_ok, summarize, verdict
 from kv_budget import estimate
-from review import review
+from output_study import exact_list
+from review import review, review_study
 from run_exercise import stream_request
 
 
@@ -83,6 +84,39 @@ class EvidenceTests(unittest.TestCase):
         bench = [dict(n_prompt=p, n_gen=g, avg_ts=1.0) for p, g in [(64, 0), (0, 32)]]
         self.assertTrue(verdict(functional, invalid, groups, bench)['exercise_passed'])
 
+
+class PairedStudyTests(unittest.TestCase):
+    directory = LAB / 'results/2026-12-13-output-study'
+
+    def test_published_experiment(self):
+        report = review(self.directory, 200, 800)
+        self.assertFalse(report['acceptance']['exercise_passed'])
+        study = report['study']
+        self.assertEqual(study['reference_tokens'], 80)
+        for group in study['groups']:
+            self.assertEqual(group['streams'], 4)
+            short = group['max_tokens'] == 32
+            self.assertEqual(group['length_stops'], 4 if short else 0)
+            self.assertEqual(group['correct_lists'], 0 if short else 2)
+        self.assertEqual(study['without_prefix']['correct_lists'], 0)
+        self.assertEqual(study['plain'], [False] * 4)
+        self.assertEqual(study['explicit'], [True] * 4)
+
+    def test_reference_and_prompt_pairing(self):
+        data = json.loads((self.directory / 'output-study.json').read_text(encoding='utf-8'))
+        requests = [json.loads(line) for line in
+                    (self.directory / 'requests.jsonl').read_text(encoding='utf-8').splitlines()]
+        pieces = data['reference_tokens'][:32]
+        self.assertEqual(''.join(p['piece'] for p in pieces), data['groups'][0]['rows'][0]['content'])
+        data['groups'][1]['rows'][0]['prompt'] += 'extra label'
+        with self.assertRaisesRegex(ValueError, 'Mismatched prompt'):
+            review_study(data, requests)
+
+    def test_shape_and_order(self):
+        self.assertTrue(exact_list('1, 2, 3', 1, 3))
+        for text in ('1,3', '1,2,2,3', '1,3,2', 'Here: 1,2,3', '1,2,3,', '1，2，3'):
+            with self.subTest(text=text):
+                self.assertFalse(exact_list(text, 1, 3))
 
 class StreamTests(unittest.TestCase):
     def request(self, done=True, reason='stop', count=1, content='hello'):

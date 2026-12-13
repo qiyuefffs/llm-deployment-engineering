@@ -1,26 +1,30 @@
 # 大模型部署知识体系
 **简体中文** | [English](README.en.md)
 
-![大模型部署适配知识体系框架](docs/01-deployment-foundations/assets/edge-llm-deployment-framework-original.png)
+请刚部署好的模型把 1 到 30 写成一行，用逗号隔开。服务返回 HTTP 200，流也正常结束，可屏幕上最后一个数是 **14**。下一步该换模型、加内存，还是改请求里的一个参数？
 
-面向部署工程师，介绍从硬件与运行时、模型与量化、推理引擎，到性能优化和服务交付的通用知识。先理解每层软件负责什么、一次推理怎样执行，再进入平台配置与实际工程实例。
+[跟着这条请求读完整个过程](docs/01-deployment-foundations/practice/first-service/output-study.md)。先看停止原因，再数分词片段，最后用同一批题目做对照试验。想先了解原理，可以从[第一部分](docs/01-deployment-foundations/01-knowledge-map.md)开始。
+
+**[六部分目录](docs/01-deployment-foundations/SUMMARY.md)　·　[五层能力](docs/01-deployment-foundations/02-capability-layers/README.md)　·　[硬件实例](docs/01-deployment-foundations/engineering/README.md)　·　[故障速查](docs/01-deployment-foundations/06-troubleshooting.md)**
 
 ## 按任务开始
 
 | 你想解决的问题 | 先做这一步 |
 | --- | --- |
 | 接到部署需求，怎么选硬件和引擎？ | [按项目顺序做选型与验证](docs/01-deployment-foundations/deployment-path.md) |
-| 不装模型，能看懂一次失败的交付吗？ | [复核两次 CPU 实测](docs/01-deployment-foundations/practice/first-service/review-guide.md)，找出 2/3 功能通过和 HTTP 500 的证据 |
+| 不装模型，能看懂一次失败的交付吗？ | [复核两次 CPU 实测](docs/01-deployment-foundations/practice/first-service/review-guide.md)，看看哪道题答错了，哪条请求返回了 500 |
 | 模型文件能放下，长输入为什么还会失败？ | [计算 KV 预算并核对 224 MiB 的实际分配](docs/01-deployment-foundations/chapters/performance/capacity-lab.md) |
 | 怎样决定是否上线？ | [从准入检查到回滚](docs/01-deployment-foundations/chapters/delivery/release-drill.md) · [资料与验证范围](docs/01-deployment-foundations/evidence/2026-12-review.md) |
 
 在仓库根目录用 Python 3.10+ 复核公开数据，无需下载模型。退出码 0 代表记录一致，报告中 `exercise_passed=false` 保留了真实验收失败。
 
 ```bash
-python docs/01-deployment-foundations/practice/first-service/review.py
+python docs/01-deployment-foundations/practice/first-service/review.py docs/01-deployment-foundations/practice/first-service/results/2026-12-13-output-study
 ```
 
 ## 按章节阅读
+
+![大模型部署适配知识体系框架](docs/01-deployment-foundations/assets/edge-llm-deployment-framework-original.png)
 
 | 内容 | 入口 | 说明 |
 | --- | --- | --- |

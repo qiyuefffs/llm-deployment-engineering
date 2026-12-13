@@ -4,6 +4,7 @@ import json
 import math
 from pathlib import Path
 
+from output_study import EXPECTED, FORMAT, IDS, ORDER, RANGES, exact_list, score
 from acceptance import SAMPLES, correct_answer, protocol_ok, summarize, verdict
 
 BASE = Path(__file__).resolve().parent
@@ -22,6 +23,58 @@ def compare(actual, recorded, label):
         else:
             ok = type(saved) is type(value) and saved == value
         check(ok, f'{label}: {key} mismatch, computed {value}, saved {saved}')
+
+
+def review_study(study, requests):
+    pieces = study['reference_tokens']
+    check(study['reference'] == ''.join(t['piece'] for t in pieces) == EXPECTED,
+          'Token pieces do not reconstruct the reference')
+    prompts = {r['id']: r['prompt'] for r in requests}
+    groups = study['groups']
+    check([(g['max_tokens'], g['concurrency']) for g in groups] == list(ORDER),
+          'Unexpected replay matrix')
+    report = {'reference_tokens': len(pieces), 'groups': []}
+
+    def validate(row, prompt, cap):
+        check(type(row['success']) is bool, 'Invalid stream status')
+        if row['success']:
+            check(row['prompt'] == prompt, 'Mismatched prompt')
+            check(row.get('done') is True and row['finish_reason'] in ('length', 'stop'),
+                  'Missing end of stream')
+            count = row['usage']['completion_tokens']
+            check(type(count) is int and 0 < count <= cap, 'Invalid output length')
+            check(isinstance(row['content'], str) and row['content'], 'Missing content')
+
+    for group in [*groups, study['without_prefix']]:
+        control = group is study['without_prefix']
+        if control:
+            compare({'max_tokens': 128, 'concurrency': 1}, group, 'control')
+        rows = group['rows']
+        check(tuple(r['id'] for r in rows) == IDS, 'Missing or duplicate replay IDs')
+        for row in rows:
+            prompt = prompts[row['id']]
+            validate(row, prompt.split('。', 1)[1] if control else prompt, group['max_tokens'])
+        result = score(rows)
+        compare(result, group, 'study totals')
+        if control:
+            report['without_prefix'] = result
+        else:
+            window = group['duration_s']
+            summarize(group['concurrency'], rows, window)
+            report['groups'].append(dict(result, concurrency=group['concurrency'],
+                                         max_tokens=group['max_tokens'],
+                                         correct_per_s=result['correct_lists'] / window))
+    pairs = study['format_pairs']
+    check([(p['start'], p['end']) for p in pairs] == list(RANGES), 'Missing format pair')
+    for label, suffix in [('plain', ''), ('explicit', FORMAT)]:
+        outcomes = []
+        for pair in pairs:
+            start, end = pair['start'], pair['end']
+            row = pair[label]
+            validate(row, f'依次列出从{start}到{end}的整数，用逗号分隔。' + suffix, 128)
+            outcomes.append(row['success'] and exact_list(row['content'], start, end))
+        report[label] = outcomes
+    return report
 
 
 def review(directory, ttft_ms, e2e_ms):
@@ -76,10 +129,13 @@ def review(directory, ttft_ms, e2e_ms):
     result = verdict(functional, invalid, groups, load('engine-benchmark'))
     compare({k: v for k, v in result.items() if not legacy or k != 'engine_benchmark_passed'},
             acceptance, 'acceptance')
-    return dict(acceptance=result, failed_tasks=[r['id'] for r in functional if not r['passed']],
+    report = dict(acceptance=result, failed_tasks=[r['id'] for r in functional if not r['passed']],
                 malformed_status=invalid['status'], health_after=invalid['health_after'],
                 stream_terminator_recorded=not legacy,
                 teaching_limits_ms={'ttft': ttft_ms, 'e2e': e2e_ms}, groups=groups)
+    if (directory / 'output-study.json').exists():
+        report['study'] = review_study(load('output-study'), requests)
+    return report
 
 
 def main():

@@ -1,0 +1,931 @@
+{
+  "reference": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
+  "format_pairs": [
+    {
+      "start": 1,
+      "end": 30,
+      "plain": {
+        "id": "pair-0-plain",
+        "success": true,
+        "done": true,
+        "prompt": "依次列出从1到30的整数，用逗号分隔。",
+        "content": "从1到30的整数依次列出，用逗号分隔如下：\n\n1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30",
+        "usage": {
+          "completion_tokens": 128,
+          "prompt_tokens": 29,
+          "total_tokens": 157,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "e2e_s": 2.0768719000006968,
+        "ttft_s": 0.1259678000005806,
+        "tpot_s": 0.015361449606300127
+      },
+      "explicit": {
+        "id": "pair-0-explicit",
+        "success": true,
+        "done": true,
+        "prompt": "依次列出从1到30的整数，用逗号分隔。只输出数字和英文逗号，不要添加任何解释或前缀。",
+        "content": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
+        "usage": {
+          "completion_tokens": 81,
+          "prompt_tokens": 45,
+          "total_tokens": 126,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "e2e_s": 1.3909879999991972,
+        "ttft_s": 0.16832179999983055,
+        "tpot_s": 0.015283327499992084
+      }
+    },
+    {
+      "start": 3,
+      "end": 12,
+      "plain": {
+        "id": "pair-1-plain",
+        "success": true,
+        "done": true,
+        "prompt": "依次列出从3到12的整数，用逗号分隔。",
+        "content": "从3到12的整数依次列出如下，用逗号分隔：\n\n3, 4, 5, 6, 7, 8, 9, 10, 11, 12",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 29,
+          "total_tokens": 79,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "e2e_s": 0.8429340999991837,
+        "ttft_s": 0.11038790000020526,
+        "tpot_s": 0.014949922448958743
+      },
+      "explicit": {
+        "id": "pair-1-explicit",
+        "success": true,
+        "done": true,
+        "prompt": "依次列出从3到12的整数，用逗号分隔。只输出数字和英文逗号，不要添加任何解释或前缀。",
+        "content": "3,4,5,6,7,8,9,10,11,12",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 45,
+          "total_tokens": 68,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "e2e_s": 0.515539500000159,
+        "ttft_s": 0.17253309999978228,
+        "tpot_s": 0.015591200000017125
+      }
+    },
+    {
+      "start": 8,
+      "end": 19,
+      "plain": {
+        "id": "pair-2-plain",
+        "success": true,
+        "done": true,
+        "prompt": "依次列出从8到19的整数，用逗号分隔。",
+        "content": "从8到19的整数依次为：8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19。用逗号分隔为：**8,9,10,11,12,13,14,15,16,17,18,19**。",
+        "usage": {
+          "completion_tokens": 100,
+          "prompt_tokens": 29,
+          "total_tokens": 129,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "e2e_s": 1.645668499999374,
+        "ttft_s": 0.14068910000059986,
+        "tpot_s": 0.01520181212119974
+      },
+      "explicit": {
+        "id": "pair-2-explicit",
+        "success": true,
+        "done": true,
+        "prompt": "依次列出从8到19的整数，用逗号分隔。只输出数字和英文逗号，不要添加任何解释或前缀。",
+        "content": "8,9,10,11,12,13,14,15,16,17,18,19",
+        "usage": {
+          "completion_tokens": 34,
+          "prompt_tokens": 45,
+          "total_tokens": 79,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "e2e_s": 0.6731073000009928,
+        "ttft_s": 0.17358260000037262,
+        "tpot_s": 0.015137112121230915
+      }
+    },
+    {
+      "start": 11,
+      "end": 21,
+      "plain": {
+        "id": "pair-3-plain",
+        "success": true,
+        "done": true,
+        "prompt": "依次列出从11到21的整数，用逗号分隔。",
+        "content": "从11到21的整数依次为：11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21。用逗号分隔为：**11,12,13,14,15,16,17,18,19,20,21**。",
+        "usage": {
+          "completion_tokens": 98,
+          "prompt_tokens": 30,
+          "total_tokens": 128,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "e2e_s": 1.6192324999992707,
+        "ttft_s": 0.12477539999963483,
+        "tpot_s": 0.01540677422680037
+      },
+      "explicit": {
+        "id": "pair-3-explicit",
+        "success": true,
+        "done": true,
+        "prompt": "依次列出从11到21的整数，用逗号分隔。只输出数字和英文逗号，不要添加任何解释或前缀。",
+        "content": "11,12,13,14,15,16,17,18,19,20,21",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 46,
+          "total_tokens": 79,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "e2e_s": 0.6339602999996714,
+        "ttft_s": 0.14148380000006,
+        "tpot_s": 0.015389890624987856
+      }
+    }
+  ],
+  "reference_tokens": [
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 18,
+      "piece": "3"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 19,
+      "piece": "4"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 20,
+      "piece": "5"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 21,
+      "piece": "6"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 22,
+      "piece": "7"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 23,
+      "piece": "8"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 24,
+      "piece": "9"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 15,
+      "piece": "0"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 18,
+      "piece": "3"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 19,
+      "piece": "4"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 20,
+      "piece": "5"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 21,
+      "piece": "6"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 22,
+      "piece": "7"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 23,
+      "piece": "8"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 24,
+      "piece": "9"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 15,
+      "piece": "0"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 18,
+      "piece": "3"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 19,
+      "piece": "4"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 20,
+      "piece": "5"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 21,
+      "piece": "6"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 22,
+      "piece": "7"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 23,
+      "piece": "8"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 24,
+      "piece": "9"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 18,
+      "piece": "3"
+    },
+    {
+      "id": 15,
+      "piece": "0"
+    }
+  ],
+  "groups": [
+    {
+      "max_tokens": 32,
+      "concurrency": 1,
+      "duration_s": 2.412462600001163,
+      "rows": [
+        {
+          "id": "c1-r0",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号1-0。依次列出从1到30的整数，用逗号分隔。",
+          "content": "1,2,3,4,5,6,7,8,9,10,11,12,13,14",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 35,
+            "total_tokens": 67,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "length",
+          "e2e_s": 0.6163507000001118,
+          "ttft_s": 0.15211679999993066,
+          "tpot_s": 0.014975287096780037
+        },
+        {
+          "id": "c2-r0",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号2-0。依次列出从1到30的整数，用逗号分隔。",
+          "content": "2, 3, 4, 5, 6, 7, 8, 9, 10, 11, ",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 35,
+            "total_tokens": 67,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "length",
+          "e2e_s": 0.572607699999935,
+          "ttft_s": 0.11491930000011052,
+          "tpot_s": 0.014764141935478209
+        },
+        {
+          "id": "c1-r1",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号1-1。依次列出从1到30的整数，用逗号分隔。",
+          "content": "1,2,3,4,5,6,7,8,9,10,11,12,13,14",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 35,
+            "total_tokens": 67,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "length",
+          "e2e_s": 0.6256312999994407,
+          "ttft_s": 0.1626950999998371,
+          "tpot_s": 0.014933425806438824
+        },
+        {
+          "id": "c2-r1",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号2-1。依次列出从1到30的整数，用逗号分隔。",
+          "content": "2, 3, 4, 5, 6, 7, 8, 9, 10, 11, ",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 35,
+            "total_tokens": 67,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "length",
+          "e2e_s": 0.5972206999995251,
+          "ttft_s": 0.1213422000000719,
+          "tpot_s": 0.015350919354821071
+        }
+      ],
+      "streams": 4,
+      "length_stops": 4,
+      "correct_lists": 0,
+      "output_tokens": 128
+    },
+    {
+      "max_tokens": 128,
+      "concurrency": 2,
+      "duration_s": 4.349424199999703,
+      "rows": [
+        {
+          "id": "c1-r0",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号1-0。依次列出从1到30的整数，用逗号分隔。",
+          "content": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
+          "usage": {
+            "completion_tokens": 81,
+            "prompt_tokens": 35,
+            "total_tokens": 116,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "e2e_s": 1.7696555000002263,
+          "ttft_s": 0.12420399999973597,
+          "tpot_s": 0.02056814375000613
+        },
+        {
+          "id": "c2-r0",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号2-0。依次列出从1到30的整数，用逗号分隔。",
+          "content": "2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30",
+          "usage": {
+            "completion_tokens": 107,
+            "prompt_tokens": 35,
+            "total_tokens": 142,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "e2e_s": 2.3883402999999817,
+          "ttft_s": 0.25888619999932416,
+          "tpot_s": 0.02008918962264771
+        },
+        {
+          "id": "c1-r1",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号1-1。依次列出从1到30的整数，用逗号分隔。",
+          "content": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
+          "usage": {
+            "completion_tokens": 81,
+            "prompt_tokens": 35,
+            "total_tokens": 116,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "e2e_s": 1.7553375000006781,
+          "ttft_s": 0.15037680000023101,
+          "tpot_s": 0.020062008750005588
+        },
+        {
+          "id": "c2-r1",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号2-1。依次列出从1到30的整数，用逗号分隔。",
+          "content": "2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30",
+          "usage": {
+            "completion_tokens": 107,
+            "prompt_tokens": 35,
+            "total_tokens": 142,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "e2e_s": 1.9602414000000863,
+          "ttft_s": 0.15783320000082313,
+          "tpot_s": 0.017003850943389274
+        }
+      ],
+      "streams": 4,
+      "length_stops": 0,
+      "correct_lists": 2,
+      "output_tokens": 376
+    },
+    {
+      "max_tokens": 128,
+      "concurrency": 1,
+      "duration_s": 6.244835299999977,
+      "rows": [
+        {
+          "id": "c1-r0",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号1-0。依次列出从1到30的整数，用逗号分隔。",
+          "content": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
+          "usage": {
+            "completion_tokens": 81,
+            "prompt_tokens": 35,
+            "total_tokens": 116,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "e2e_s": 1.3445286999995005,
+          "ttft_s": 0.1287173000000621,
+          "tpot_s": 0.01519764249999298
+        },
+        {
+          "id": "c2-r0",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号2-0。依次列出从1到30的整数，用逗号分隔。",
+          "content": "2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30",
+          "usage": {
+            "completion_tokens": 107,
+            "prompt_tokens": 35,
+            "total_tokens": 142,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "e2e_s": 1.7470186999998987,
+          "ttft_s": 0.14202360000126646,
+          "tpot_s": 0.015141463207534267
+        },
+        {
+          "id": "c1-r1",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号1-1。依次列出从1到30的整数，用逗号分隔。",
+          "content": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
+          "usage": {
+            "completion_tokens": 81,
+            "prompt_tokens": 35,
+            "total_tokens": 116,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "e2e_s": 1.3820849999992788,
+          "ttft_s": 0.16321119999884104,
+          "tpot_s": 0.015235922500005472
+        },
+        {
+          "id": "c2-r1",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号2-1。依次列出从1到30的整数，用逗号分隔。",
+          "content": "2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30",
+          "usage": {
+            "completion_tokens": 107,
+            "prompt_tokens": 35,
+            "total_tokens": 142,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "e2e_s": 1.7705190000015136,
+          "ttft_s": 0.13263910000023316,
+          "tpot_s": 0.0154516971698234
+        }
+      ],
+      "streams": 4,
+      "length_stops": 0,
+      "correct_lists": 2,
+      "output_tokens": 376
+    },
+    {
+      "max_tokens": 32,
+      "concurrency": 2,
+      "duration_s": 1.6425669999989623,
+      "rows": [
+        {
+          "id": "c1-r0",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号1-0。依次列出从1到30的整数，用逗号分隔。",
+          "content": "1,2,3,4,5,6,7,8,9,10,11,12,13,14",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 35,
+            "total_tokens": 67,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "length",
+          "e2e_s": 0.8178379999990284,
+          "ttft_s": 0.243365399999675,
+          "tpot_s": 0.01853137419352753
+        },
+        {
+          "id": "c2-r0",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号2-0。依次列出从1到30的整数，用逗号分隔。",
+          "content": "2, 3, 4, 5, 6, 7, 8, 9, 10, 11, ",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 35,
+            "total_tokens": 67,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "length",
+          "e2e_s": 0.8020457999991777,
+          "ttft_s": 0.11515909999980067,
+          "tpot_s": 0.02215763548385087
+        },
+        {
+          "id": "c1-r1",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号1-1。依次列出从1到30的整数，用逗号分隔。",
+          "content": "1,2,3,4,5,6,7,8,9,10,11,12,13,14",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 35,
+            "total_tokens": 67,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "length",
+          "e2e_s": 0.823524900000848,
+          "ttft_s": 0.12519939999947383,
+          "tpot_s": 0.022526629032302393
+        },
+        {
+          "id": "c2-r1",
+          "success": true,
+          "done": true,
+          "prompt": "本轮编号2-1。依次列出从1到30的整数，用逗号分隔。",
+          "content": "2, 3, 4, 5, 6, 7, 8, 9, 10, 11, ",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 35,
+            "total_tokens": 67,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "length",
+          "e2e_s": 0.8241866999997001,
+          "ttft_s": 0.2507839999998396,
+          "tpot_s": 0.018496861290318082
+        }
+      ],
+      "streams": 4,
+      "length_stops": 4,
+      "correct_lists": 0,
+      "output_tokens": 128
+    }
+  ],
+  "without_prefix": {
+    "max_tokens": 128,
+    "concurrency": 1,
+    "rows": [
+      {
+        "id": "c1-r0",
+        "success": true,
+        "done": true,
+        "prompt": "依次列出从1到30的整数，用逗号分隔。",
+        "content": "从1到30的整数依次列出，用逗号分隔如下：\n\n1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30",
+        "usage": {
+          "completion_tokens": 128,
+          "prompt_tokens": 29,
+          "total_tokens": 157,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "e2e_s": 2.075812199998836,
+        "ttft_s": 0.12964459999966493,
+        "tpot_s": 0.015324154330702135
+      },
+      {
+        "id": "c2-r0",
+        "success": true,
+        "done": true,
+        "prompt": "依次列出从1到30的整数，用逗号分隔。",
+        "content": "从1到30的整数依次列出，用逗号分隔如下：\n\n1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30",
+        "usage": {
+          "completion_tokens": 128,
+          "prompt_tokens": 29,
+          "total_tokens": 157,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "e2e_s": 2.0625276999999187,
+        "ttft_s": 0.1270875000009255,
+        "tpot_s": 0.0152396866141653
+      },
+      {
+        "id": "c1-r1",
+        "success": true,
+        "done": true,
+        "prompt": "依次列出从1到30的整数，用逗号分隔。",
+        "content": "从1到30的整数依次列出，用逗号分隔如下：\n\n1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30",
+        "usage": {
+          "completion_tokens": 128,
+          "prompt_tokens": 29,
+          "total_tokens": 157,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "e2e_s": 2.0773934999997437,
+        "ttft_s": 0.12183250000089174,
+        "tpot_s": 0.01539811811022718
+      },
+      {
+        "id": "c2-r1",
+        "success": true,
+        "done": true,
+        "prompt": "依次列出从1到30的整数，用逗号分隔。",
+        "content": "从1到30的整数依次列出，用逗号分隔如下：\n\n1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30",
+        "usage": {
+          "completion_tokens": 128,
+          "prompt_tokens": 29,
+          "total_tokens": 157,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "e2e_s": 2.1247268000006443,
+        "ttft_s": 0.11618610000004992,
+        "tpot_s": 0.015815281102366886
+      }
+    ],
+    "streams": 4,
+    "length_stops": 0,
+    "correct_lists": 0,
+    "output_tokens": 512
+  }
+}

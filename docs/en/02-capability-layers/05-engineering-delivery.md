@@ -6,7 +6,7 @@
 
 ## 5.1 What this layer addresses
 
-Once generated, it is still necessary to decide how to provide and maintain this capability. Single-machine CLI, application built-in inference, local HTTP services and multi-copy online services use the same model calculations, but different lifecycle and maintenance requirements.
+A human can read a sentence followed by a list. A strict parser may reject the first field. Define the allowed separators, whitespace, ordering and range. Preserve missing and repeated values as regression cases. The four successful formatting probes leave the original arithmetic and malformed request failures unresolved. [Follow the experiment](../practice/first-service/output-study.md).
 
 |Form of deployment|Applicable needs|The ability to adjust|
 | --- | --- | --- |

@@ -1,4 +1,5 @@
 """Check both editions, local Markdown links and the generated Chinese book."""
+import re
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -59,6 +60,13 @@ def check():
     if editions[0] != editions[1]:
         errors.append(f'Edition mismatch: {sorted(editions[0] ^ editions[1])}')
     result, count = render_book()
+    anchors = re.findall(r' id="([^"]+)"', result)
+    if len(set(anchors)) != len(anchors):
+        errors.append('Duplicate IDs in offline reader')
+    for fragment in set(re.findall(r'href="#([^"]+)"', result)) - set(anchors):
+        if unquote(fragment) not in anchors:
+            errors.append(f'Missing offline target: {fragment}')
+
     if (BOOK / 'book.html').read_text(encoding='utf-8') != result:
         errors.append('Stale book.html. Run python tools/build_deployment_book.py')
     if errors:

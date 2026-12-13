@@ -1,0 +1,10 @@
+{
+  "functional_passed": 2,
+  "functional_total": 3,
+  "invalid_request_passed": false,
+  "http_groups_successful": true,
+  "engine_benchmark_rows": 2,
+  "engine_benchmark_passed": true,
+  "exercise_passed": false,
+  "scope": "CPU teaching exercise. The streaming workload measures transport, not task quality."
+}

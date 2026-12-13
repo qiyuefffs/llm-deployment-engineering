@@ -4,6 +4,8 @@
 
 Use the pinned binaries and model to test a complete service, inspect failures and run an isolated engine benchmark. **Both recorded runs failed acceptance.** Two of three functional checks passed, and malformed JSON returned HTTP 500. You can [review both records offline](review-guide.md) on any platform without downloading the model.
 
+**Follow-up experiment**  [Why did the model stop at 14 when asked to count to 30?](output-study.md)
+
 ## 1. Check prerequisites
 
 Use Windows x64, Python 3.10+, a CPU compatible with the release binary and an available loopback port 18080. Allow about 2 GiB of disk and preferably at least 8 GiB of RAM. No GPU, CUDA or PyTorch installation is needed.

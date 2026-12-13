@@ -80,6 +80,10 @@
 
 - [按失败阶段定位与回归](06-troubleshooting.md)
 
+## 贯穿六部分的实验
+
+- [为什么让模型数到 30，它却停在了 14？](practice/first-service/output-study.md)
+
 ## 附录与工程证据
 
 - [附录A：常用命令](appendices/commands.md)

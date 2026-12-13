@@ -4,6 +4,14 @@
 
 [Contents](SUMMARY.md) · [Platform instance matrix](engineering/README.md)
 
+## Follow a single request
+
+A user asks for the numbers 1 to 30. The stream ends at 14. The server reports success. How can both observations be true?
+
+Separate startup from inference. Loading weights, selecting a backend and allocating buffers happen before the server is ready. Later, a request arrives, the engine renders and tokenizes the conversation, and the client begins receiving text. Readiness, first visible text and a complete answer are three different milestones. Even a cleanly closed stream can contain a partial answer.
+
+In this [recorded example](practice/first-service/output-study.md), the request allowed 32 generated tokens. The tokenizer split every digit and comma into a separate piece. Counting those pieces explains why this particular list stopped at 14.
+
 ## Four types of deployment components
 
 |Component|What is it?|Common names|

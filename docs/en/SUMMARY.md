@@ -82,6 +82,10 @@ This edition follows the original six parts, five capability layers, and section
 
 - [Locate failures by stage and verify the fix](06-troubleshooting.md)
 
+## Worked experiment
+
+- [Why did the model stop at 14 when asked to count to 30?](practice/first-service/output-study.md)
+
 ## Appendices and evidence
 
 - [Appendix A: common commands](appendices/commands.md)

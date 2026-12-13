@@ -2,6 +2,8 @@
 
 [知识体系目录](../../SUMMARY.md) · [llama.cpp原理与构建](../../chapters/frameworks/llama-cpp.md) · [性能分析](../../chapters/performance/benchmarking.md)
 
+**延伸实验**　[为什么让模型数到 30，它却停在了 14？](output-study.md)
+
 ## 先选择演练方式
 
 - **只读数据**：[按步骤离线复核](review-guide.md)，使用 Python 3.10+，任何系统均可，无需模型或服务。
@@ -24,9 +26,11 @@ practice/first-service/
 ├── run_exercise.py           管理服务、请求、记录与基准
 ├── acceptance.py             功能、协议与分组判定规则
 ├── review.py                 从保存的结果离线复核
+├── output_study.py           用同一组问题比较输出预算与格式要求
 └── results/
     ├── 2026-10-18-windows-cpu/  原始记录
-    └── 2026-12-13-windows-cpu/  独立复测
+    ├── 2026-12-13-windows-cpu/  独立复测
+    └── 2026-12-13-output-study/  追加 28 条对照请求
 ```
 
 本次环境为Windows10.0.26200、AMD64、i5-12600KF、16逻辑线程、Python3.13.12；程序限定4线程、`-ngl 0`纯CPU。Python代码仅使用标准库，无需安装PyTorch或CUDA。建议至少8GiB内存、约2GiB空闲磁盘，并确认18080端口空闲；具体CPU指令要求以官方二进制为准。

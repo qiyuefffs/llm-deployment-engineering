@@ -4,28 +4,20 @@
 
 [Contents](../SUMMARY.md) · [Device engineering examples](../engineering/README.md)
 
-How the five-layer button hardware is called → model how to display → engine how to execute → performance how to optimize → service how to deliver the pump. General concepts and selection methods in the main framework, platform themes supplementing the software stack differences, actual device records for verification and reuse.
+Start with a service you can already launch. Can you tell where it runs, whether a different model would answer correctly, and how a second user changes response time? Each layer answers a different part of that question. Follow the [counting experiment](../practice/first-service/output-study.md) through the five chapters.
 
-|Levels|Number of sections|The scope of technology|Understanding Goals and Project Locations|
+| Layer | Sections | Question to answer | Evidence to keep |
 | --- | --- | --- | --- |
-| [1. Hardware and runtime](01-hardware-backends.md) | 1.1—1.4 |CPU/GPU/NPU, memory and bandwidth, driver/runtime, compute library, building and communication|Understand platform software stacks, select and verify execution routes|
-| [2. Model formats and quantization](02-model-formats-quantization.md) | 2.1—2.6 |HF/GGUF/IR, W/A/KV, AWQ/GPTQ, artifact integrity|Fixed model and quality baseline|
-| [3. inference framework](03-inference-frameworks.md) | 3.1—3.6 |Loading, executor, KV, scheduling, APIs, and backend builds|Calling services with valid parameters|
-| [4. VRAM and performance](04-memory-performance.md) | 4.1—4.6 |Memory models, metrics, workloads, caching, speculative decoding, and parallelism|Baseline, testing and acceptance testing|
-| [5. Engineering delivery](05-engineering-delivery.md) | 5.1—5.3 |Environment, shutdown, SSE, monitoring, recovery, delivery list|Complete deployment packages and operational records|
+| [Hardware and runtime](01-hardware-backends.md) | 1.1–1.4 | Where did computation run? | Device, driver, backend, memory placement and a real output |
+| [Model formats and quantization](02-model-formats-quantization.md) | 2.1–2.6 | What exactly did you load? | Artifact identity, tokenizer, chat template and quality checks |
+| [Inference frameworks](03-inference-frameworks.md) | 3.1–3.6 | Why did generation stop? | Effective commands, stopping conditions and complete stream |
+| [Memory and performance](04-memory-performance.md) | 4.1–4.6 | How many useful results did the service deliver? | Per-request answers, time windows, load and peak memory |
+| [Engineering delivery](05-engineering-delivery.md) | 5.1–5.3 | Can the next component consume the result? | Acceptance rules, failures, recovery and rollback |
 
-## How the material is organized
+## Choose the first check
 
-- The main frameworks: technical definition, component structure, execution mechanism, selection type, parameters and judgement conditions.
-- Platform topics: introduction of hardware and runtime, configuration, deployment and explanation of failures.
-- [Complete engineering records](../engineering/README.md) The process of optimization and 50 FlowUs: the execution sequence of specific GPUs.
-- [Results and sources](../evidence/README.md) Historical environment, structured numbers, billing and shortcomings.
+When a long answer ends early, inspect the original response. If the server rejected the request, compare the input and reserved output against the slot length. If generation reached its output cap, change the request budget first. If the server returned the full answer but the interface omitted part of it, replay the stream through the client.
 
-## Adaptation sequence
+Compare the requested settings, the values in the startup log and the user-visible outcome side by side. Use the [device records](../engineering/README.md) for platform-specific execution and the [measurement notes](../evidence/README.md) for limitations.
 
-```text
-device with minimal computation → model integrity → single request correct → API/SSE/ error
- → baseline and peak → control optimization → quality / performance / resources acceptance testing → delivery / rollback
-```
-
-When the model cannot be executed correctly, support and functionality are dealt with first; Enter fixed model, input and timing boundaries after optimization. The environment of each device combines with digital non-intersectional recording into a combination of operations.
+[Begin with hardware and runtimes](01-hardware-backends.md)

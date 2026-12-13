@@ -4,9 +4,11 @@
 
 [Contents](README.md) · [Previous: Core Concepts](03-core-concepts.md) · [Next section: List of knowledge libraries](05-knowledge-base.md)
 
-Project retrospectives are used to preserve engineering facts that can continue to work: objectives at the time, operating combinations, problems encountered, modifications to the basis and final boundaries. Complete, order and digital link authentic documents according to the ten structures of the manuscript.
+The initial observation was tempting to summarize as “the model dropped the first digit at concurrency two.” But the test harness had also put the concurrency label in the prompt. A reviewer needs to know which inputs changed before accepting a causal claim.
 
-Can be copied when filled in [Deploying a project retrospective template](templates/deployment-review.md) and [Adapted records](templates/adaptation-record.md), [Experimental records](templates/experiment-record.md) keep them in the same project directory.
+In the [matched replay](practice/first-service/output-study.md), both concurrency limits received the same four prompts. When the output budget increased, two labels still produced answers starting at 2 under both limits. Removing the label restored the complete sequence but introduced explanatory text. The next run must keep tracking IDs outside the model input and check what the consumer can parse.
+
+Use the [review template](templates/deployment-review.md) with the [adaptation](templates/adaptation-record.md) and [experiment](templates/experiment-record.md) records.
 
 ## 4.1 Standard project retrospective
 
@@ -151,3 +153,7 @@ The name of the file is to recommend that the organization retain the original m
 New versions and new evidence are written when the conclusions change. For example, the original title is written successfully, but the subsequent run has a clear kernel failure, and the output should be modified according to the specific failure, keeping the necessary version updated.
 
 Knowledge entries refer to the latest applicable conclusions while maintaining the corresponding versions of the old results. In this way, it is possible to judge whether the recording is environmentally modified, model modified, or incomplete.
+
+## 4.7 Hand off a question
+
+For a follow-up, choose unseen ranges. Compare a tight output budget with a generous one using the same model and prompts. Record the first incorrect field, completion length and stop reason. Preserve length stops as well as incorrect answers after normal stops. Report these as future tests until you collect fresh evidence.

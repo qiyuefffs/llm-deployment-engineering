@@ -70,6 +70,22 @@ Apple Silicon和部分AMD/Intel集成GPU使用共享物理内存。CPU/GPU能够
 
 驱动能枚举GPU只证明第一层。目标模型完整生成、质量与目标负载通过，才形成部署结论。
 
+### 跟着请求读 · 这次到底是谁在算？
+
+如果同事只发来一张任务管理器截图，图上 GPU 利用率很低，你能判断部署出错了吗？先找到这次服务对应的进程和启动记录。开了几个浏览器标签、采样间隔多长，都可能影响那张图，截图里却看不到模型原本打算在哪个设备执行。
+
+打开[启动命令](../practice/first-service/results/2026-12-13-output-study/server-command.json)。其中 `-ngl 0` 表示这一轮没有要求把模型层卸载到 GPU。再在[同一轮日志](../practice/first-service/results/2026-12-13-output-study/server.log)里搜索下面三个字段。
+
+| 搜索词 | 看到的记录 | 读到这里知道了什么 |
+| --- | --- | --- |
+| `CPU_Mapped` | 模型缓冲区约 604 MiB | 引擎把模型张量映射到了主机侧 |
+| `CPU KV buffer` | 历史状态缓冲区 224 MiB | 为两条活动序列准备的缓存也在主机侧 |
+| `CPU compute buffer` | 计算缓冲区约 27 MiB | 引擎还为中间计算预留了空间 |
+
+最后看[回答明细](../practice/first-service/results/2026-12-13-output-study/requests.jsonl)。有实际生成的正文，说明这条 CPU 路线已经执行过推理。现在可以对这个问题下判断了：**这轮运行本来就选择了 CPU。** 至于为什么只数到 14，设备选择还解释不了。
+
+换成混合卸载时，保留同样的核查方法，但要分别找主机和设备上的缓冲区，再看实际卸载层数。一个请求可以先在 CPU 上分词，再由多个后端共同计算。看到 CPU 在工作，也不能据此判定 GPU 没有参与。
+
 ## 1.2 平台能力地图
 
 ### 1.2.1 先认识各平台
@@ -179,3 +195,5 @@ assert y[0, 0].item() == 32
 ## 2026-10 工程更新
 
 当前硬件补充：[DGX Spark / GB10](../chapters/hardware/dgx-spark.md)，重点核对ARM64、统一内存预算、带宽与精确kernel支持。
+
+**接着读**　[模型文件和分词器怎样影响输出？](02-model-formats-quantization.md)

@@ -6,7 +6,7 @@
 
 ## 2.1 What this layer addresses
 
-Model deployments require weights, network structures, tokenizers and input-output agreements to work together. downloaded to a weights file, completing only part of the preparation of the artifact; The engine also needs to be able to identify its structure and numerical representations.
+A filename suggests the model family, size and quantization. Check the revision and digest, then compare the loaded metadata with the tokenizer output. In this example, 1 through 9 use nine digits and eight commas. Through 14, five more numbers use three tokens each including a comma. The compact list now uses 32 tokens. Recheck this arithmetic with each tokenizer. [Follow the experiment](../practice/first-service/output-study.md).
 
 ### Five dimensions to distinguish
 

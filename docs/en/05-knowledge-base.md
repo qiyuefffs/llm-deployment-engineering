@@ -4,9 +4,11 @@
 
 [Contents](SUMMARY.md) · [Previous post: Project retrospective](04-project-review.md) · [Next part: Failure screening](06-troubleshooting.md)
 
-## Overview
+## Write for the next person investigating the failure
 
-This section maintains the eight headings of the manuscript. They are indexing the system by job question, corresponding to the previous five layers of formal text, and no longer copy eight repetitive tutorials. The project records the entire process that has taken place, and the knowledge entries extract the same raw evidence from repeatable explanations, experiments, and fault links.
+Name the entry after the symptom: “Stream completed but the list ended at 14.” Put it under troubleshooting, link to it from benchmarking and keep one copy of the [raw evidence](../01-deployment-foundations/practice/first-service/results/2026-12-13-output-study/output-study.json).
+
+Record the runtime, original prompt, 32-token limit, observed finish reason and result after raising the limit. Include cases with an omitted number. On a new tokenizer, recount the pieces. On a new template, recheck prompt length. On a new client, confirm that the terminal event is consumed. The number 128 was a test condition for this exercise.
 
 ## 5.1 Topic directories and entry points
 

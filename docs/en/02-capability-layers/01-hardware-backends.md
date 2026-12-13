@@ -6,13 +6,13 @@
 
 ## 1.1 What this layer addresses
 
-The parameters of the large language model are stored in memory, and matrix multiplication, attention computation and data transfer are continuously performed during inference. This layer answers first: **What hardware is used, what software is used, what capacity and speed are restricted.**
+To establish where a request ran, compare the requested offload setting with the buffers in the log. The recorded CPU exercise used `-ngl 0`. Model mapping, KV and compute buffers were all reported on the host, and the client received generated text. Low GPU utilization is expected for this run. For mixed offload, verify the actual layer split and per-device allocations. [Follow the experiment](../practice/first-service/output-study.md).
 
 ### 1.1.1 Roles of CPUs, GPUs, and NPUs
 
 |Hardware|Basic features|Responsibilities in the deployment of the large language model|
 | --- | --- | --- |
-| CPU |A master of general control, branch, and system tasks, he can also perform vector and matrix computation.|In addition to this, it is important to understand the importance of the application process and how it is implemented. It is also possible to infer independently or assume a partial model layer.|
+| CPU | General control, branching, vector and matrix computation | Tokenization, request handling, preprocessing and partial or full inference |
 | GPU |There is a great deal of parallelism in unit execution, suitable for matrix and vector operations|Execute the main calculations of the model, storing weights, KV Cache and workspace|
 |NPU/AI Accelerator|Neural network computing design, usually supported by dependency compilers and operators|Inference within the supported model, precision, shape range, and cannot be defaulted to replace GPUs|
 

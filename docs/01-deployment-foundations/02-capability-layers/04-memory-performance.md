@@ -97,6 +97,21 @@ KV bytes ≈ 2 × attention层数 × KV heads × head_dim
 
 [完整原压测文章与命令](../engineering/benchmark-tools.md)。引擎pp/tg、GenAI管线与HTTP不可直接排名；负载c4和到达率inf200请求也是不同实验。
 
+### 跟着请求读 · 分母相同，换个分子会怎样？
+
+把[追加试验](../practice/first-service/output-study.md)中并发为 2 的两组摆在一起。第一组在 1.643 秒内生成 128 个 token，第二组在 4.349 秒内生成 376 个。单看总耗时，第一组更早结束。可要交给下游程序的东西是一份完整列表。
+
+| 本次允许的输出 | 输出 token/s | 正确列表数 | 每秒交付的正确列表 |
+| --- | ---: | ---: | ---: |
+| 32 token | 77.93 | 0/4 | 0 |
+| 128 token | 86.45 | 2/4 | 0.46 |
+
+两列速率都用各自组的实际墙钟时间作分母。第一列计算引擎向外输出了多少内容，最后一列计算下游能直接使用多少份结果。它还没有加入时延限制。如果要求在规定时间内交付，就要先逐条核对**同一条**请求是否既正确又及时，再数剩下几条。
+
+这里两组的输出长度也变了。因此不能根据这张表宣布“把上限调到 128 会让引擎提速”。若要隔离并发的影响，应固定上限，重放相同请求，再比较并发 1 和 2。希望估计稳定收益时，还要交替运行顺序、重复多轮并保留每轮波动。
+
+**自己复算。** 在[分组记录](../practice/first-service/results/2026-12-13-output-study/output-study.json)里找到 `max_tokens=128`、`concurrency=1` 的一组。把答对的两条除以 `duration_s`，应得到约 0.32 份/秒。这里每份的定义是满足列表规则，和[只看时延的达标吞吐](../practice/first-service/review-guide.md)不同。
+
 ## 4.6 常见瓶颈与优化方向
 
 | 证据 / 瓶颈 | 优化变量 | 代价与验收 | 对应工程 |
@@ -116,3 +131,5 @@ KV bytes ≈ 2 × attention层数 × KV heads × head_dim
 ## 2026-10 工程更新
 
 [MTP与动态推测](../chapters/performance/speculative-decoding.md)、[DSpark](../chapters/performance/dspark.md)、[PD与MoE](../chapters/performance/disaggregated-serving.md)分别给出配置、实验矩阵和验收条件。
+
+**接着读**　[怎样定义交付成功？](05-engineering-delivery.md)

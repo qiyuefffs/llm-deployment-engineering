@@ -2,9 +2,9 @@
 
 [简体中文](README.md) | **English**
 
-![LLM deployment engineering framework](docs/en/assets/framework.svg)
+A local model is asked to count to 30. The stream closes normally, but the last number is **14**. Would you change the model, the available memory or a request parameter?
 
-A practical knowledge base for deployment engineers, covering hardware and runtimes, models and quantization, inference engines, performance optimization, and service delivery. Start with the role of each software layer and the inference execution path, then move on to platform configuration and engineering examples.
+[Follow the request through the experiment](docs/en/practice/first-service/output-study.md) or start with [the deployment map](docs/en/01-knowledge-map.md). The [contents](docs/en/SUMMARY.md) connect the five layers to device examples, testing and troubleshooting.
 
 ## Choose a task
 
@@ -20,6 +20,8 @@ python docs/01-deployment-foundations/practice/first-service/review.py
 ```
 
 ## Browse by chapter
+
+![LLM deployment engineering framework](docs/en/assets/framework.svg)
 
 | Content | Entry point | What it covers |
 | --- | --- | --- |

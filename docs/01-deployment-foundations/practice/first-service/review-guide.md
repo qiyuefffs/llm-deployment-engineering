@@ -2,6 +2,8 @@
 
 [部署路线](../../deployment-path.md) · [启动服务](README.md) · [压测方法](../../chapters/performance/benchmarking.md) · [English](../../../en/practice/first-service/review-guide.md)
 
+**延伸实验**　[为什么让模型数到 30，它却停在了 14？](output-study.md)
+
 ## 1. 不下载模型也能完成的实验
 
 从仓库根目录运行。Python 3.10+，无需安装依赖或访问网络。将路径换成自己的新输出目录即可复核同一固定演练。
@@ -51,6 +53,8 @@ python docs/01-deployment-foundations/practice/first-service/review.py --ttft-ms
 ```
 
 放宽首段阈值后，并发 2 变为 4/4，说明结论依赖验收目标。改动的是离线判定条件，服务没有变快。每组只有四条样本，无法据此推断稳定的 P99 或生产最大并发。[vLLM 的 goodput 参数](https://docs.vllm.ai/en/stable/cli/bench/serve/)也按请求组合时延约束；不同客户端的计时起点与输出定义仍需对齐。
+
+**比较并发时有个限制。** 原脚本把并发档位写进了提示词，两组读到的文字不同。这里比较的是两个已发生的运行窗口。要单独观察并发的作用，先看[用相同四条输入重放的试验](output-study.md)。
 
 ## 4. 下一轮实验怎么做
 

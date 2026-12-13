@@ -4,6 +4,12 @@
 
 [Contents](README.md) · [Previous: List of knowledge libraries](05-knowledge-base.md) · [Appendix A: Commands](appendices/commands.md)
 
+## When the answer ends early
+
+Compare the raw response with the screen. If only the screen lost content, replay the saved events through the client. If the stream lacks its expected terminal event, compare direct and proxied requests and record the time of disconnection.
+
+For a length stop, check the request cap, generated tokens and slot budget. For a normal stop, check the first mismatched field, any stop strings and the downstream format. The [counting example](practice/first-service/output-study.md) separates truncation, missing values and extra explanatory text.
+
 ## 6.1 Identify the failing stage first
 
 ```text
@@ -114,3 +120,7 @@ llama.cpp RPC also checks the worker port, if the host can connect, if the backe
 Retain the minimal triggering input, versions and final command, first error, resource state, diagnostic evidence, fix, retest results, and rollback procedure. The public only retains the necessary sanitization content.
 
 At least run the minimal request with the original trigger input after the bug is fixed; When modifying the underlying components, add the corresponding functionality and return the target workload. Repeatable conclusions are replenished to the knowledge layer, and the whole process is preserved. [Project retrospective](04-project-review.md).
+
+## 6.12 Practice with counterexamples
+
+For a 32-token output in a 1024-position slot, inspect the request limit before changing hardware. For a result that appears to depend on concurrency, compare the prompts byte for byte. For JSON that appears complete on the server but fails in the application, replay the original bytes through the parser and record the error offset.

@@ -32,6 +32,18 @@
 
 模型身份至少是`仓库＋revision＋文件清单＋量化配置＋模板＋工具版本`。磁盘目录名和“4bit”标签不足以确定制品。
 
+### 跟着请求读 · 看懂文件名后，再看三个容易漏掉的文件
+
+这轮用的文件叫 `Qwen3-0.6B-Q8_0.gguf`。你可以从名字猜出模型家族、规模和一种量化标记，却读不出它怎样处理数字。要复现“停在 14”，请把下面三份材料放在一起。
+
+- [制品清单](../practice/first-service/manifest.json)说明下载的是哪次修订、哪个文件。用字节数和 SHA256 检查是否拿到同一份内容。
+- [加载日志](../practice/first-service/results/2026-12-13-output-study/server.log)说明引擎实际读到了什么。搜索 `file type`、`n_layer` 和 `n_head_kv`，可以分别找到 Q8_0、28 层和 8 个 KV 头。
+- [分词明细](../practice/first-service/results/2026-12-13-output-study/output-study.json)的 `reference_tokens` 把每个编号和对应文本并排列出来。这里的数字 `14` 被拆成了 `1` 和 `4` 两个片段。
+
+**试着先算一遍。** 写下从 1 到 9 的紧凑列表，需要 9 个数字和 8 个逗号，共 17 个片段。从 10 到 14，每多写一个数，要加一个逗号和两个数字。还剩的 15 个名额刚好再写 5 个数。这个算法依赖眼前的分词结果；换个模型，先重新分词再计算。
+
+同样的文字送进聊天接口时还会加上角色和对话边界。测输入长度要看模板展开后的序列。参考答案的分词用于估计输出，两处数字要分开记录。[Hugging Face 的模板说明](https://huggingface.co/docs/transformers/chat_templating)也解释了先渲染再分词时如何避免重复插入特殊标记。
+
 ## 2.2 模型格式体系
 
 ```text
@@ -135,3 +147,5 @@ vLLM部分版本的GGUF支持按实际功能测试，不假设与llama.cpp相同
 ## 2026-10 工程更新
 
 继续阅读更新后的[量化工程](../chapters/models/quantization.md)：维护中的工具、W/A/KV、GPTQ导出、FP8/NVFP4/MXFP4与分组质量/资源验收。
+
+**接着读**　[流式回答为什么停了？](03-inference-frameworks.md)

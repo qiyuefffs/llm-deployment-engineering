@@ -2,11 +2,9 @@
 
 [简体中文](../01-deployment-foundations/README.md) | **English**
 
-![Five-layer LLM deployment framework](assets/framework.svg)
+A local model is asked to count to 30. The stream closes normally, but the last number is **14**. Would you change the model, the available memory or a request parameter?
 
-For LLM deployment, on-device inference, performance optimization, and service delivery. The material follows the six parts, five capability layers, and section numbers 1.1–5.3 of the original framework. General principles and selection criteria come first, followed by platform procedures and engineering examples.
-
-**[Full contents](SUMMARY.md) · [Hardware examples](engineering/README.md) · [Environment and evidence conventions](00-preface.md) · [Standalone cases](../../cases/README.en.md) · [Repository home](../../README.en.md)**
+[Follow the request through the experiment](practice/first-service/output-study.md) or start with [the deployment map](01-knowledge-map.md). The [contents](SUMMARY.md) connect the five layers to device examples, testing and troubleshooting.
 
 ## Choose a task
 
@@ -22,6 +20,8 @@ For LLM deployment, on-device inference, performance optimization, and service d
 The [review and sources](evidence/2026-10-refresh.md) identify source snapshots and limits. [Benchmarking](chapters/performance/benchmarking.md) includes an executable matrix. New GPU routes are reference procedures; historical performance retains its original conditions.
 
 ## Hardware and compute software stacks
+
+![Five-layer LLM deployment framework](assets/framework.svg)
 
 | Platform | How the hardware and software work together | Introduction |
 | --- | --- | --- |

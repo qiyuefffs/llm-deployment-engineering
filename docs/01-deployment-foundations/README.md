@@ -1,22 +1,24 @@
 # 大模型部署知识体系
 **简体中文** | [English](../en/README.md)
 
-![大模型部署适配五层能力框架](assets/edge-llm-deployment-framework-original.png)
+请刚部署好的模型把 1 到 30 写成一行，用逗号隔开。服务返回 HTTP 200，流也正常结束，可屏幕上最后一个数是 **14**。下一步该换模型、加内存，还是改请求里的一个参数？
 
-面向大模型部署、端侧推理、性能优化与服务交付。按六部分、五层能力及 1.1～5.3 节编号组织，先讲通用原理和选型，再讲平台操作与工程实例。
+[跟着这条请求读完整个过程](practice/first-service/output-study.md)。先看停止原因，再数分词片段，最后用同一批题目做对照试验。想先了解原理，可以从[第一部分](01-knowledge-map.md)开始。
 
-**[完整目录](SUMMARY.md) · [硬件实例](engineering/README.md) · [环境与数据约定](00-preface.md) · [独立 Case](../../cases/README.md) · [仓库首页](../../README.md)**
+**[六部分目录](SUMMARY.md)　·　[五层能力](02-capability-layers/README.md)　·　[硬件实例](engineering/README.md)　·　[故障速查](06-troubleshooting.md)**
 
 ## 按任务开始
+
+打开离线手册后，选“主线阅读”可以从六部分依次读到最后的实验。需要查某块显卡或某个参数时，切到“全部章节”或用全文搜索。带 ▤ 的链接会在手册内打开 CPU 练习的脚本或证据，按 Esc 返回正文。
 
 | 你想解决的问题 | 先做这一步 |
 | --- | --- |
 | 接到部署需求，怎么选硬件和引擎？ | [按项目顺序做选型与验证](deployment-path.md) |
-| 不装模型，能看懂一次失败的交付吗？ | [复核两次 CPU 实测](practice/first-service/review-guide.md)，找出 2/3 功能通过和 HTTP 500 的证据 |
+| 不装模型，能看懂一次失败的交付吗？ | [复核两次 CPU 实测](practice/first-service/review-guide.md)，看看哪道题答错了，哪条请求返回了 500 |
 | 模型文件能放下，长输入为什么还会失败？ | [计算 KV 预算并核对 224 MiB 的实际分配](chapters/performance/capacity-lab.md) |
 | 怎样决定是否上线？ | [从准入检查到回滚](chapters/delivery/release-drill.md) · [资料与验证范围](evidence/2026-12-review.md) |
 
-## 2026-10 当前部署与优化
+## 技术专题与版本说明（2026 年 10 月）
 
 按对应能力层阅读：[当前引擎](chapters/frameworks/serving-engines.md) · [MTP](chapters/performance/speculative-decoding.md) · [DSpark完整流程](chapters/performance/dspark.md) · [量化工程](chapters/models/quantization.md) · [PD与MoE](chapters/performance/disaggregated-serving.md) · [DGX Spark](chapters/hardware/dgx-spark.md)。
 
@@ -45,6 +47,8 @@
 知识体系回答“是什么、为什么、怎样选择、怎样执行、怎样判断效果”。平台操作解释环境与命令，硬件实例展示真实过程和结果。学习主线是硬件/软件栈 → 模型制品 → 推理执行 → 性能瓶颈 → 服务交付。
 
 ## 一、知识体系目录
+
+![大模型部署适配五层能力框架](assets/edge-llm-deployment-framework-original.png)
 
 | 部分 | 阅读入口 | 内容 |
 | --- | --- | --- |

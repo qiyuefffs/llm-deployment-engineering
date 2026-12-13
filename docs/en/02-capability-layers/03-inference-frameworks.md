@@ -6,7 +6,7 @@
 
 ## 3.1 Framework roles
 
-Inference engine to convert model files into executable programs: load weights, set templates, manage KVs, select kernels, schedule requests, and convert tokens to output. It works with device software stacks such as CUDA, ROCm.
+The client assembles incremental text while retaining the finish reason, usage and stream terminator separately. Stopping as soon as a finish reason arrives can lose usage data. Treating a dropped connection as success can hide truncation. Verify the protocol expected by this particular server and client. [Follow the experiment](../practice/first-service/output-study.md).
 
 ### Distinguish frameworks, engines, and services
 

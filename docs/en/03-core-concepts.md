@@ -4,9 +4,13 @@
 
 [Contents](SUMMARY.md) · [Part One: Five levels of ability](02-capability-layers/README.md) · [Next part: Project retrospective](04-project-review.md)
 
-## Overview
+## Put the mechanisms on one timeline
 
-The first five layers provide answers on how the deployment process works, and this section explains the ten most commonly encountered concepts. Ten themes in the original framework, each with a single sentence of explanation, engineering explanation, engineering analysis. The complete commands and results are still in the topic chapter, not repeating the lesson here.
+Imagine two readers asking about the same long manual. The first request builds a KV cache. PagedAttention manages where those growing states live. If the second request has an identical token prefix and eligible cached blocks are still available, [prefix caching](https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/) may save some input computation. Each answer still has to be generated.
+
+Now a third reader uploads a long document. Continuous batching selects which requests advance together. Chunked prefill can spread the new input over several iterations so the existing requests can keep advancing. This is an illustrative scheduling scenario. Inspect traces to determine the order on a particular engine.
+
+Read sections 3.1–3.6 for scheduling and caching, 3.7–3.8 for partitioning across devices, and 3.9–3.10 for file support and engine choice.
 
 ## 3.1 Why is vLLM fast?
 
@@ -42,7 +46,7 @@ MLX-VLM APC records 8192 blocks, each with 16 tokens, corresponding to 131072 bl
 
 **Engineering explains:** Reusable status reduces repetitive computing, but increases storage and access as the length of the history and sequence of activity increases. The budget for conventional full attention, GQA, MLA, sliding windows and mixed structures is different. Weights are INT4, which does not mean that KV is also INT4.
 
-**Engineering analysis:** The engine's actual allocation and target length are then verified according to structural estimates. Long requests are successful in loading OOMs, usually focusing on KVs and prefill workspaces. Formulas and examples of curriculum [Level 4 - Section 4.3](02-capability-layers/04-memory-performance.md#43-rough-memory-estimates).
+**Engineering analysis:** When weights load but longer requests exhaust memory, compare KV allocation and prefill workspace against the estimates in [the capacity lab](chapters/performance/capacity-lab.md).
 
 ### An intuitive view of Q, K, and V
 

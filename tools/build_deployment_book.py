@@ -34,15 +34,37 @@ def contents():
     return entries
 
 
+# Keep the route separate from the reference index. Existing chapter IDs stay stable.
+ROUTE = [
+    ('导读', 'README.md', '从哪里开始'),
+    ('一', '01-knowledge-map.md', '一次请求经过什么'),
+    ('二', '02-capability-layers/README.md', '五层能力框架'),
+    ('1', '02-capability-layers/01-hardware-backends.md', '硬件与运行时'),
+    ('2', '02-capability-layers/02-model-formats-quantization.md', '模型格式与量化'),
+    ('3', '02-capability-layers/03-inference-frameworks.md', '推理框架'),
+    ('4', '02-capability-layers/04-memory-performance.md', '显存与性能'),
+    ('5', '02-capability-layers/05-engineering-delivery.md', '工程交付'),
+    ('三', '03-core-concepts.md', '十个核心概念'),
+    ('四', '04-project-review.md', '怎样写项目复盘'),
+    ('五', '05-knowledge-base.md', '如何整理知识库'),
+    ('六', '06-troubleshooting.md', '沿着证据排查故障'),
+    ('实测', 'practice/first-service/output-study.md', '为什么停在 14？'),
+]
+
+
 def render_book():
     entries = contents()
     paths = ['README.md', 'SUMMARY.md']
     paths.extend(e['path'] for e in entries if e['path'] not in paths)
     # Each file has one authoritative reading position.
     paths = list(dict.fromkeys(paths))
-    ids = {(BOOK / p).resolve(): f'ch{i:02}' for i, p in enumerate(paths)}
+    # Preserve existing bookmarks to the appendices when inserting the new study.
+    stable = [p for p in paths if p != ROUTE[-1][1]] + [ROUTE[-1][1]]
+    ids = {(BOOK / p).resolve(): f'ch{i:02}' for i, p in enumerate(stable)}
     md = MarkdownIt('commonmark', {'html': False}).enable('table')
     pages, search = [], []
+    attachments = {}
+    lab = BOOK / 'practice/first-service'
     for i, relative in enumerate(paths):
         source = BOOK / relative
         page_id = ids[source.resolve()]
@@ -80,6 +102,13 @@ def render_book():
                     child.attrSet('href', '#' + ids[target] + fragment)
                 elif target == BOOK / 'book.html':
                     child.attrSet('href', '#ch00')
+                elif (target.is_relative_to(lab / 'results') or target.parent == lab) and target.suffix in (
+                        '.json', '.jsonl', '.log', '.txt', '.py'):
+                    key = target.relative_to(BOOK).as_posix()
+                    attachments[key] = target.read_text(encoding='utf-8')
+                    child.attrSet('data-evidence', key)
+                    child.attrSet('title', '离线查看 · ' + target.name)
+                    child.attrSet('href', REMOTE + quote(target.relative_to(ROOT).as_posix()))
                 elif target.is_relative_to(ROOT):
                     child.attrSet('href', REMOTE + quote(target.relative_to(ROOT).as_posix()) +
                                   ('#' + parsed.fragment if parsed.fragment else ''))
@@ -89,7 +118,7 @@ def render_book():
                             for label, anchor, level in headings)
         source_link = REMOTE + quote(source.relative_to(ROOT).as_posix())
         pages.append(f'<section class="chapter" id="{page_id}" data-index="{i}" hidden>'
-                     f'<div class="chapter-meta">大模型部署知识体系 · {i + 1:02} / {len(paths):02}'
+                     f'<div class="chapter-meta">大模型部署知识体系　/　离线阅读'
                      f'<a href="{source_link}" target="_blank" rel="noreferrer">Markdown 源文</a></div>'
                      f'<details class="local-toc"><summary>页内目录 · {len(headings)} 项</summary>{local_toc}</details>'
                      f'<article>{body}</article></section>')
@@ -103,6 +132,9 @@ def render_book():
             previous_group = entry['group']
         nav.append(f'<a class="toc-link depth-{entry["depth"]}" href="#{ids[(BOOK / entry["path"]).resolve()]}">'
                    f'{html.escape(entry["label"])}</a>')
+    route = ''.join(
+        f'<a class="toc-link route-link" href="#{ids[BOOK / path]}"><span>{number}</span>{label}</a>'
+        for number, path, label in ROUTE)
     template = '''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>大模型部署知识体系 · 离线检索</title><link rel="icon" href="data:,"><style>
@@ -122,50 +154,32 @@ pre{background:#f0f3f1;border:1px solid var(--line);border-left:3px solid #73a19
 @media(min-width:1450px){main{margin-left:330px;padding-left:80px;padding-right:80px}.sidebar{width:330px}.reader-footer{left:330px}}
 @media(max-width:900px){.sidebar{transform:translateX(-100%);transition:transform .2s;width:290px}.sidebar.open{transform:translateX(0)}main{margin-left:0;padding:85px 25px 100px}.topbar{display:flex;position:fixed;inset:0 0 auto;background:var(--paper);border-bottom:1px solid var(--line);padding:13px 20px;align-items:center;gap:18px;z-index:4;font-size:13px}.topbar button{border:1px solid var(--line);border-radius:5px;background:var(--side);padding:5px 12px;color:var(--ink)}.reader-footer{left:0;padding:14px 20px}.overlay.show{display:block;position:fixed;inset:0;background:#18282455;z-index:4}article{font-size:15px}article h1{font-size:26px}article h2{font-size:21px}pre{font-size:12px;padding:14px}.chapter-meta{margin-bottom:28px}}
 @media print{.sidebar,.topbar,.reader-footer,.local-toc,.search-results{display:none!important}main{margin:0;padding:0;max-width:none}.chapter[hidden]{display:block!important}.chapter{max-width:none;break-before:page}.table-scroll{overflow:visible}pre{white-space:pre-wrap;overflow:visible}.chapter-meta{margin-top:20px}article{font-size:11pt}article h1{font-size:23pt}article h2{font-size:17pt}a{color:inherit}}
+__CSS__
 </style></head><body>
 <div class="topbar"><button id="menu" aria-label="打开目录">目录</button><span>大模型部署知识体系</span></div>
-<div class="overlay" id="overlay"></div><aside class="sidebar" aria-label="知识体系目录"><div class="eyebrow">DEPLOYMENT ENGINEERING</div><div class="brand">大模型部署<br>知识体系</div><div class="edition">硬件与运行时 · 模型与引擎 · 优化与交付</div>
-<input id="search" aria-label="搜索知识体系" placeholder="搜索设备、参数、错误或命令…" type="search"><nav>__NAV__</nav></aside>
+<div class="overlay" id="overlay"></div><aside class="sidebar" aria-label="知识体系目录"><div class="eyebrow">DEPLOYMENT ENGINEERING</div><a class="brand" href="#ch00">大模型部署知识体系</a>
+<input id="search" aria-label="搜索知识体系" placeholder="搜索设备、参数、错误或命令…" type="search">
+<div class="buttons"><button id="guided" aria-pressed="true">主线阅读</button><button id="full" aria-pressed="false">全部章节</button></div>
+<nav id="route" aria-label="主线阅读">__ROUTE__</nav><nav id="all" aria-label="全部章节" hidden>__NAV__</nav></aside>
 <main><div class="search-results" id="search-results" hidden aria-live="polite"></div>__PAGES__
 <noscript>请启用浏览器JavaScript以使用章节导航，或直接阅读仓库Markdown。</noscript></main>
 <footer class="reader-footer"><a id="prev" href="#ch00">上一项</a><span id="progress"></span><a id="next" href="#ch01">下一项</a></footer>
-<script id="book-data" type="application/json">__DATA__</script><script>
-const data=JSON.parse(document.getElementById('book-data').textContent);
-const chapters=[...document.querySelectorAll('.chapter')];
-const search=document.getElementById('search'),results=document.getElementById('search-results');
-const side=document.querySelector('.sidebar'),overlay=document.getElementById('overlay');
-let current=0;
-for(const table of document.querySelectorAll('table')){const wrap=document.createElement('div');wrap.className='table-scroll';table.replaceWith(wrap);wrap.append(table)}
-function closeMenu(){side.classList.remove('open');overlay.classList.remove('show')}
-document.getElementById('menu').onclick=()=>{side.classList.toggle('open');overlay.classList.toggle('show')};overlay.onclick=closeMenu;
-function show(){
-  const id=decodeURIComponent(location.hash.slice(1))||'ch00';
-  const target=document.getElementById(id),page=target?.closest('.chapter')||chapters[0];
-  current=Number(page.dataset.index);
-  chapters.forEach(c=>c.hidden=c!==page);results.hidden=true;search.value='';
-  document.querySelectorAll('.toc-link').forEach(a=>{const on=a.hash==='#'+page.id;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  for(const [key,index] of [['prev',current-1],['next',current+1]]){const link=document.getElementById(key);link.style.visibility=data[index]?'visible':'hidden';if(data[index]){link.href='#'+data[index].id;link.textContent=(key==='prev'?'← ':'')+data[index].title+(key==='next'?' →':'')}}
-  document.getElementById('progress').textContent=(current+1)+' / '+data.length;
-  document.title=data[current].title+' · 大模型部署知识体系';closeMenu();
-  requestAnimationFrame(()=>{if(target&&target!==page)target.scrollIntoView({block:'start'});else window.scrollTo(0,0)});
-}
-window.addEventListener('hashchange',show);
-document.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a')){search.value='';show();closeMenu()}});
-search.addEventListener('input',()=>{
-  const query=search.value.trim().toLowerCase();if(!query){show();search.focus();return}
-  chapters.forEach(c=>c.hidden=true);results.hidden=false;results.replaceChildren();
-  const title=document.createElement('h1');title.textContent='全文搜索';results.append(title);
-  const matches=data.filter(d=>d.text.toLowerCase().includes(query));
-  const count=document.createElement('p');count.textContent='找到 '+matches.length+' 项资料';results.append(count);
-  for(const d of matches){const link=document.createElement('a');link.className='search-card';link.href='#'+d.id;const h=document.createElement('strong');h.textContent=d.title;const p=document.createElement('p');const at=d.text.toLowerCase().indexOf(query);p.textContent='…'+d.text.slice(Math.max(0,at-45),at+150).replace(/[#*`]/g,'')+'…';link.append(h,p);link.onclick=()=>{search.value='';if(location.hash==='#'+d.id)show();closeMenu()};results.append(link)}
-  window.scrollTo(0,0);
-});
-search.addEventListener('keydown',e=>{if(e.key==='Enter')closeMenu()});
-document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight'&&data[current+1])location.hash=data[current+1].id;if(e.key==='ArrowLeft'&&data[current-1])location.hash=data[current-1].id});
-show();
-</script></body></html>'''
-    payload = json.dumps(search, ensure_ascii=False).replace('<', '\\u003c')
-    return template.replace('__NAV__', ''.join(nav)).replace('__PAGES__', ''.join(pages)).replace('__DATA__', payload), len(paths)
+<dialog id="evidence"><header><strong id="file-title"></strong><button id="dismiss">关闭</button></header>
+<pre tabindex="0" id="file-content"></pre></dialog>
+<script id="book-data" type="application/json">__DATA__</script>
+<script id="files" type="application/json">__FILES__</script>
+<script>__JS__</script></body></html>'''
+
+    def encode(value):
+        return json.dumps(value, ensure_ascii=False).replace('<', '\\u003c')
+
+    assets = Path(__file__).parent
+    chunks = {'NAV': ''.join(nav), 'ROUTE': route, 'PAGES': ''.join(pages),
+              'DATA': encode(search), 'FILES': encode(attachments),
+              'CSS': (assets / 'reader.css').read_text(encoding='utf-8'),
+              'JS': (assets / 'reader.js').read_text(encoding='utf-8')}
+    return re.sub(r'__(NAV|ROUTE|PAGES|DATA|FILES|CSS|JS)__',
+                  lambda match: chunks[match[1]], template), len(paths)
 
 
 def main():

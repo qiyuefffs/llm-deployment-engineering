@@ -29,10 +29,10 @@ def request_json(url, body=None):
         return json.load(response)
 
 
-def stream_request(base_url, task):
+def stream_request(base_url, task, max_tokens=32):
     request_id, prompt = task
     body = {'model': SPEC['server']['alias'], 'messages': [{'role': 'user', 'content': prompt}],
-            'max_tokens': 32, 'temperature': 0, 'stream': True,
+            'max_tokens': max_tokens, 'temperature': 0, 'stream': True,
             'stream_options': {'include_usage': True}, 'cache_prompt': False}
     req = urllib.request.Request(base_url + '/v1/chat/completions',
                                  data=json.dumps(body).encode('utf-8'),
@@ -83,6 +83,8 @@ def main():
     parser.add_argument('--runtime-dir', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--strict', action='store_true', help='Exit 2 when acceptance fails')
+    parser.add_argument('--study-output', action='store_true',
+                        help='Replay the same four prompts with two output caps and two concurrency limits')
     args = parser.parse_args()
     runtime, output = args.runtime_dir.resolve(), args.output.resolve()
     if output.exists() and any(output.iterdir()):
@@ -179,6 +181,10 @@ def main():
             metric_lines = [line for line in text.splitlines() if line.startswith('llamacpp:') and '{' not in line]
             (output/'metrics.txt').write_text('\n'.join(metric_lines)+'\n', encoding='utf-8')
             print('Functional checks and HTTP exercise saved.', flush=True)
+            if args.study_output:
+                from output_study import run_study
+
+                write_json(output/'output-study.json', run_study(url, all_rows, request_json, stream_request))
         finally:
             process.terminate()
             try:

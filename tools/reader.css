@@ -1,0 +1,71 @@
+@media screen {
+  [hidden] {display:none!important}
+  :root {--paper:#fffefb;--ink:#1d3035;--accent:#086658;--side:#f4f6f2}
+  .sidebar {display:flex;flex-direction:column;overflow:hidden;padding:32px 22px 12px}
+  .sidebar>* {flex-shrink:0}
+  .brand {display:block;color:var(--ink);font-size:21px;margin:8px 0 20px}
+  .eyebrow {font-size:10px;letter-spacing:1.7px}
+  #search {font-size:14px;background:white}
+  .buttons {display:flex;padding:3px;margin:14px 0;width:100%;background:#e6ece7;border-radius:8px}
+  button {cursor:pointer}
+  .buttons button {flex:1;padding:7px 0;border:0;border-radius:6px;font-size:13px;color:#47605c;background:none}
+  .buttons button[aria-pressed=true] {background:var(--paper);color:var(--accent);font-weight:650;box-shadow:0 1px 4px #2137321a}
+  .sidebar nav {flex:1;overflow-y:auto;scrollbar-width:thin;padding:0 6px 20px 0;overscroll-behavior:contain}
+  .toc-link {font-size:14px}
+  .route-link {display:flex;gap:10px;align-items:baseline;margin:3px 0;padding:8px 9px}
+  .route-link span {display:inline-block;min-width:25px;color:#58736b;font-size:12px}
+  .route-link:nth-child(n+4):nth-child(-n+8) {padding:6px 12px 6px 31px;font-size:13px}
+  .route-link:nth-child(n+4):nth-child(-n+8) span {min-width:12px;font-variant-numeric:tabular-nums}
+  .route-link:last-child {margin-top:14px;border-top:1px solid var(--line);padding-top:13px}
+  .chapter,.search-results {max-width:790px}
+  .chapter-meta {margin-bottom:20px;padding-bottom:14px;letter-spacing:.3px}
+  .local-toc {margin:0 0 24px;padding:9px 14px;background:var(--paper)}
+  article {font-size:17px;line-height:1.95;letter-spacing:.01em}
+  article h1 {font-size:clamp(26px,3vw,35px);line-height:1.45;margin-bottom:18px;text-wrap:balance}
+  article h2 {font-size:23px;margin-top:38px;padding-top:18px;text-wrap:balance}
+  article h3 {line-height:1.6}
+  article a {text-decoration:underline;text-decoration-color:#a3c4ba;text-underline-offset:4px}
+  article a:hover {text-decoration-color:var(--accent)}
+  article a[data-evidence]::after {content:" ▤";font-size:.8em}
+  article p {margin:16px 0}
+  article h1+p {font-size:14px;line-height:1.85}
+  #ch00 article h1+p+p {font-size:1.15em;line-height:1.9}
+  .table-scroll {border-radius:8px}
+  table {font-size:14px;line-height:1.75;min-width:0;overflow-wrap:normal}
+  th,td {padding:11px 13px;overflow-wrap:anywhere}
+  th {color:#214e43}
+  td:first-child {min-width:5.6em}
+  pre {font-size:14px}
+  .reader-footer {background:var(--paper);box-shadow:0 -4px 22px #182f2610}
+  .reader-footer a {text-overflow:ellipsis}
+  #next {text-align:right}
+  #progress {font-variant-numeric:tabular-nums;font-size:12px}
+  .search-card {overflow-wrap:anywhere}
+  mark {background:#ffedb8}
+  :focus-visible {outline:2px solid #087368;outline-offset:1px}
+  dialog {max-width:min(960px,95vw);width:95vw;color:var(--ink);padding:0;border:1px solid var(--line);border-radius:12px}
+  dialog::backdrop {background:#18282470}
+  dialog header {display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:12px;font-size:14px;overflow-wrap:anywhere}
+  dialog button {border:0;border-radius:5px;background:var(--accent);color:white;padding:6px 12px;flex-shrink:0}
+  dialog pre {margin:0;max-height:72vh;border:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}
+}
+@media screen and (max-width:900px) {
+  .sidebar {padding-top:18px;width:min(310px,91vw);visibility:hidden}
+  .sidebar.open {visibility:visible}
+  main {padding:78px 19px 105px}
+  article {font-size:16px;line-height:1.9}
+  article h2 {font-size:21px}
+  table {font-size:14px;min-width:480px}
+  th,td {padding:9px 11px}
+  .table-scroll {background:linear-gradient(to left,#f3f6f4,transparent 15px);scrollbar-width:thin}
+  .reader-footer {gap:10px;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+  .reader-footer a {font-size:13px}
+  .chapter-meta {font-size:11px}
+  pre {font-size:13px}
+  pre:has(code.language-text) {white-space:pre-wrap;overflow-wrap:anywhere}
+  article :not(pre)>code {word-break:keep-all}
+  article h1 {text-wrap:pretty}
+  .table-scroll:has(th:nth-child(2)):not(:has(th:nth-child(3))) table {min-width:0}
+  .table-scroll:has(th:nth-child(2)):not(:has(th:nth-child(3))) td:first-child {width:36%}
+}
+@media print {dialog,.buttons {display:none!important}}

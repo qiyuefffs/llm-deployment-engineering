@@ -8,7 +8,7 @@
 
 ## 4.1 Core questions
 
-Optimize the goal first: Single users want the first token to be generated quickly and continuously; Multi-user services also look at total throughput, tail latency and success rates. On-device also meets memory, power consumption and continuous operation requirements. The goal is different and the appropriate parameters are different.
+At concurrency two, four short responses finished in 1.643 seconds with no correct lists. With the larger output budget, two lists passed in 4.349 seconds. That gives 0.46 usable lists per second. To measure timely results, count only requests that pass both quality and latency checks. [Follow the experiment](../practice/first-service/output-study.md).
 
 ### Understand prefill and decode first
 
