@@ -7,11 +7,12 @@ import os
 from pathlib import Path
 import platform
 import socket
-import statistics
 import subprocess
 import time
 import urllib.error
 import urllib.request
+
+from acceptance import SAMPLES, correct_answer, protocol_ok, summarize, verdict
 
 BASE = Path(__file__).resolve().parent
 SPEC = json.loads((BASE / 'manifest.json').read_text(encoding='utf-8'))
@@ -41,13 +42,15 @@ def stream_request(base_url, task):
     parts = []
     usage = None
     finish = None
+    done = False
     try:
         with urllib.request.urlopen(req, timeout=120) as response:
             for line in response:
-                if not line.startswith(b'data: '):
+                if not line.startswith(b'data:'):
                     continue
-                raw = line[6:].strip()
+                raw = line[5:].strip()
                 if raw == b'[DONE]':
+                    done = True
                     break
                 event = json.loads(raw)
                 if event.get('usage'):
@@ -60,15 +63,19 @@ def stream_request(base_url, task):
                         parts.append(text)
                     finish = choice.get('finish_reason') or finish
         elapsed = time.perf_counter() - start
+        if not done or finish not in ('length', 'stop'):
+            raise RuntimeError('Incomplete stream')
         if first is None or not usage:
             raise RuntimeError('Missing generated content or usage in stream')
         n = usage['completion_tokens']
+        if type(n) is not int or n <= 0:
+            raise ValueError('Invalid completion token count')
         ttft = first - start
-        return {'id': request_id, 'success': True, 'prompt': prompt, 'content': ''.join(parts),
+        return {'id': request_id, 'success': True, 'done': done, 'prompt': prompt, 'content': ''.join(parts),
                 'usage': usage, 'finish_reason': finish, 'e2e_s': elapsed, 'ttft_s': ttft,
                 'tpot_s': (elapsed - ttft) / (n - 1) if n > 1 else None}
     except Exception as exc:
-        return {'id': request_id, 'success': False, 'error_type': type(exc).__name__}
+        return {'id': request_id, 'success': False, 'done': done, 'error_type': type(exc).__name__}
 
 
 def main():
@@ -98,7 +105,7 @@ def main():
     command = [str(runtime/'llama-server.exe'), '-m', str(model), '--host', config['host'],
                '--port', str(config['port']), '--alias', config['alias'], '-c', str(config['context']),
                '-np', str(config['parallel']), '-t', str(config['threads']), '-tb', str(config['threads']),
-               '-ngl', '0', '--metrics', '--chat-template-kwargs', '{"enable_thinking":false}']
+               '-ngl', '0', '--metrics', '--reasoning', 'off', '-lv', '4']
     version_run = subprocess.run([str(runtime/'llama-server.exe'), '--version'], capture_output=True, text=True)
     engine_version = (version_run.stdout + version_run.stderr).strip()
     environment = {'date': time.strftime('%Y-%m-%d'), 'system': platform.system(),
@@ -127,36 +134,30 @@ def main():
                         raise RuntimeError('Server readiness timeout')
                     time.sleep(0.5)
             print('Server ready on loopback; running functional checks.', flush=True)
-            write_json(output/'models.json', request_json(url+'/v1/models'))
-            samples = [('arithmetic', '计算2+2。只输出一个数字。', '4'),
-                       ('capital', '中国首都是哪座城市？只输出城市名。', '北京'),
-                       ('json', '只输出这个JSON对象，不要代码块或解释：{"ready":true}', None)]
+            models = request_json(url+'/v1/models')
+            write_json(output/'models.json', models)
+            if config['alias'] not in {row['id'] for row in models['data']}:
+                raise RuntimeError('Expected model alias missing')
             functional = []
-            for name, prompt, expected in samples:
+            for name, prompt, expected in SAMPLES:
                 start = time.perf_counter()
                 result = request_json(url+'/v1/chat/completions', {
                     'model': config['alias'], 'messages': [{'role': 'user', 'content': prompt}],
                     'max_tokens': 64, 'temperature': 0, 'stream': False, 'cache_prompt': False})
-                content = result['choices'][0]['message'].get('content') or ''
-                if expected is None:
-                    try:
-                        passed = json.loads(content) == {'ready': True}
-                    except ValueError:
-                        passed = False
-                else:
-                    passed = content.strip() == expected
-                functional.append({'id': name, 'prompt': prompt, 'expected': expected or {'ready': True},
+                passed = correct_answer(result, expected)
+                functional.append({'id': name, 'prompt': prompt, 'expected': expected,
                                    'passed': passed, 'elapsed_s': time.perf_counter()-start, 'response': result})
             write_json(output/'functional.json', functional)
             bad = urllib.request.Request(url+'/v1/chat/completions', data=b'{',
                                          headers={'Content-Type': 'application/json'})
             try:
                 with urllib.request.urlopen(bad, timeout=30) as response:
-                    invalid = {'status': response.status, 'passed': False}
+                    invalid = {'status': response.status}
             except urllib.error.HTTPError as exc:
-                invalid = {'status': exc.code, 'passed': 400 <= exc.code < 500,
+                invalid = {'status': exc.code,
                            'body': exc.read().decode('utf-8')}
             invalid['health_after'] = request_json(url+'/health')
+            invalid['passed'] = protocol_ok(invalid)
             write_json(output/'invalid-request.json', invalid)
             all_rows = []
             summaries = []
@@ -166,17 +167,11 @@ def main():
                 with ThreadPoolExecutor(max_workers=concurrency) as pool:
                     rows = list(pool.map(lambda task: stream_request(url, task), tasks))
                 duration = time.perf_counter()-start
-                ok = [r for r in rows if r['success']]
-                total = sum(r['usage']['completion_tokens'] for r in ok)
-                summary = {'concurrency': concurrency, 'requests': len(rows), 'successes': len(ok),
-                           'failures': len(rows)-len(ok), 'duration_s': duration, 'generated_tokens': total,
-                           'output_token_per_s': total/duration,
-                           'mean_ttft_s': statistics.mean(r['ttft_s'] for r in ok) if ok else None,
-                           'mean_e2e_s': statistics.mean(r['e2e_s'] for r in ok) if ok else None,
-                           'limits': '4 requests per group; no stable tail estimate or quality benchmark. Fixed 32-token cap may truncate listing.'}
+                summary = summarize(concurrency, rows, duration)
                 summaries.append(summary)
                 all_rows.extend(rows)
-                print(f'HTTP c{concurrency}: {len(ok)}/4; {total/duration:.2f} output token/s', flush=True)
+                print(f"HTTP c{concurrency}: {summary['successes']}/4; "
+                      f"{summary['output_token_per_s']:.2f} output token/s", flush=True)
             (output/'requests.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False)+'\n' for r in all_rows), encoding='utf-8')
             write_json(output/'http-summary.json', summaries)
             with urllib.request.urlopen(url+'/metrics', timeout=30) as response:
@@ -204,12 +199,10 @@ def main():
               'n_threads','n_gpu_layers','n_prompt','n_gen','avg_ns','stddev_ns','avg_ts','stddev_ts')
     public = [{k: row[k] for k in fields if k in row} for row in raw]
     write_json(output/'engine-benchmark.json', public)
-    passed = all(row['passed'] for row in functional) and invalid['passed'] and all(s['failures']==0 for s in summaries)
-    write_json(output/'acceptance.json', {'functional_passed':sum(r['passed'] for r in functional),
-               'functional_total':len(functional),'invalid_request_passed':invalid['passed'],
-               'http_groups_successful':all(s['failures']==0 for s in summaries),
-               'engine_benchmark_rows':len(public),'exercise_passed':passed,
-               'scope':'Small CPU teaching exercise; not a large-model capacity or production quality claim.'})
+    report = verdict(functional, invalid, summaries, public)
+    report['scope'] = 'CPU teaching exercise. The streaming workload measures transport, not task quality.'
+    passed = report['exercise_passed']
+    write_json(output/'acceptance.json', report)
     print(f'Exercise complete: functional {sum(r["passed"] for r in functional)}/{len(functional)}; malformed request HTTP {invalid["status"]}; PASS={passed}', flush=True)
     if args.strict and not passed:
         raise SystemExit(2)

@@ -2,6 +2,8 @@
 
 [总目录](../SUMMARY.md) · [压测](../chapters/performance/benchmarking.md) · [缓存/调度](../chapters/performance/cache-scheduling.md) · [多卡多机](../chapters/performance/parallelism.md) · [MTP/DFlash](../chapters/performance/speculative-decoding.md)
 
+[容量实验：用日志验证 KV 估算](../chapters/performance/capacity-lab.md)
+
 ## 4.1 核心问题
 
 优化先确定目标：单用户希望首token与持续生成快；多用户服务还要看总吞吐、尾延迟和成功率；端侧还要满足内存、功耗与持续运行要求。目标不同，适合的参数也不同。

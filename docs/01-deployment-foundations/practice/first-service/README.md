@@ -2,6 +2,12 @@
 
 [知识体系目录](../../SUMMARY.md) · [llama.cpp原理与构建](../../chapters/frameworks/llama-cpp.md) · [性能分析](../../chapters/performance/benchmarking.md)
 
+## 先选择演练方式
+
+- **只读数据**：[按步骤离线复核](review-guide.md)，使用 Python 3.10+，任何系统均可，无需模型或服务。
+- **本机实跑**：按下文在 Windows x64 启动固定制品，然后在同一目录运行 `python review.py output/run-01`。
+- **对照结果**：第 6 至 8 节保留 2026-10-18 原始结果。2026-12-13 的[独立复测](results/2026-12-13-windows-cpu/acceptance.json)同样未通过，新增[容量日志分析](../../chapters/performance/capacity-lab.md)和逐请求时延判定。
+
 ## 这次练习完成什么？
 
 从空运行目录开始，下载固定版本的llama.cpp与公开GGUF，校验制品，启动本机服务，发送功能与流式请求，采集指标，再停止服务运行引擎基准。每一步都有完整程序和可打开的真实结果。
@@ -16,8 +22,11 @@ practice/first-service/
 ├── manifest.json             固定模型、引擎与服务参数
 ├── prepare.py                下载、校验与解压
 ├── run_exercise.py           管理服务、请求、记录与基准
+├── acceptance.py             功能、协议与分组判定规则
+├── review.py                 从保存的结果离线复核
 └── results/
-    └── 2026-10-18-windows-cpu/  已公开的真实运行记录
+    ├── 2026-10-18-windows-cpu/  原始记录
+    └── 2026-12-13-windows-cpu/  独立复测
 ```
 
 本次环境为Windows10.0.26200、AMD64、i5-12600KF、16逻辑线程、Python3.13.12；程序限定4线程、`-ngl 0`纯CPU。Python代码仅使用标准库，无需安装PyTorch或CUDA。建议至少8GiB内存、约2GiB空闲磁盘，并确认18080端口空闲；具体CPU指令要求以官方二进制为准。
@@ -89,7 +98,7 @@ python run_exercise.py --runtime-dir .runtime --output output/run-01
 python run_exercise.py --runtime-dir .runtime --output output/run-strict --strict
 ```
 
-`--strict`在总验收失败时退出2。网络、加载或程序异常会中断并报错。保护原始结果的目录与端口检查是实跑后补充的操作保护，下面历史性能记录保持原样，没有为这些保护重复生成成绩。
+`--strict`在总验收失败时退出2。网络、加载或程序异常会中断并报错。新脚本要求非流式答题正常停止，流式负载收到正文、正数用量、结束原因及 `[DONE]`。达到长度上限单独计数。引擎基准必须同时包含有效的 pp64 和 tg32 结果。
 
 ## 5. 手工启动时怎样操作？
 
@@ -97,14 +106,13 @@ python run_exercise.py --runtime-dir .runtime --output output/run-strict --stric
 
 ```powershell
 $modelPath = (Resolve-Path .runtime/Qwen3-0.6B-Q8_0.gguf).Path
-$templateArgs = '{"enable_thinking":false}'
 & ./.runtime/llama-server.exe -m $modelPath `
   --host 127.0.0.1 --port 18080 --alias book-qwen3-06b `
   -c 2048 -np 2 -t 4 -tb 4 -ngl 0 --metrics `
-  --chat-template-kwargs $templateArgs
+  --reasoning off -lv 4
 ```
 
-PowerShell7与旧Windows PowerShell的原生命令引号传递可能不同；遇到JSON参数解析错误，优先用上面的Python入口，它按参数数组启动程序。前台服务按Ctrl+C停止后，再运行自动演练，避免端口和资源冲突。
+当前脚本使用 b9557 的 `--reasoning off`，并用 `-lv 4` 保留缓冲区信息。旧命令的模板参数在[原始日志](results/2026-10-18-windows-cpu/server.log)中出现弃用提示。前台服务按Ctrl+C停止后，再运行自动演练，避免端口和资源冲突。
 
 启动日志应识别模型、CPU后端、2048总上下文与两槽位；本版本每槽位1024。实际请求长度要留出输出空间，不能把总2048当作每个槽位的独立预算。
 

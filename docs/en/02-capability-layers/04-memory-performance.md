@@ -4,6 +4,8 @@
 
 [Contents](../SUMMARY.md) · [load testing](../chapters/performance/benchmarking.md) · [cache / scheduling](../chapters/performance/cache-scheduling.md) · [multi-GPU and multi-node](../chapters/performance/parallelism.md) · [MTP/DFlash](../chapters/performance/speculative-decoding.md)
 
+[Capacity lab with observed allocations](../chapters/performance/capacity-lab.md)
+
 ## 4.1 Core questions
 
 Optimize the goal first: Single users want the first token to be generated quickly and continuously; Multi-user services also look at total throughput, tail latency and success rates. On-device also meets memory, power consumption and continuous operation requirements. The goal is different and the appropriate parameters are different.

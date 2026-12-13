@@ -7,9 +7,11 @@ This edition follows the original six parts, five capability layers, and section
 ## Overview and entry points
 
 - [Knowledge base home and framework diagram](README.md)
+- [From requirements to release](deployment-path.md)
 - [Environment and evidence conventions](00-preface.md)
 - [Hardware deployment and optimization matrix](engineering/README.md)
 - [CPU walkthrough: fixed artifacts, complete service, and actual acceptance results](practice/first-service/README.md)
+- [Offline review and latency-qualified throughput](practice/first-service/review-guide.md)
 
 ## Part I: overall knowledge map
 
@@ -48,6 +50,7 @@ This edition follows the original six parts, five capability layers, and section
   - [llama.cpp: build, loading, APIs, and shutdown](chapters/frameworks/llama-cpp.md)
   - [OpenVINO: IR, GPU/NPU, and speech pipelines](chapters/frameworks/openvino.md)
 - [Layer 4: memory and performance optimization (4.1–4.6)](02-capability-layers/04-memory-performance.md)
+  - [Capacity lab: reconcile KV estimates with logs](chapters/performance/capacity-lab.md)
   - [Benchmarking: workloads, metrics, and operating points](chapters/performance/benchmarking.md)
   - [KV, caching, and scheduling](chapters/performance/cache-scheduling.md)
   - [Multi-GPU and multi-node: capacity, communication, and benefits](chapters/performance/parallelism.md)
@@ -58,6 +61,7 @@ This edition follows the original six parts, five capability layers, and section
 - [Layer 5: engineering delivery (5.1–5.3)](02-capability-layers/05-engineering-delivery.md)
   - [Environment packaging, start/stop, and rollback](chapters/delivery/environment-operations.md)
   - [APIs, monitoring, and acceptance](chapters/delivery/api-monitoring.md)
+  - [Release and rollback drill](chapters/delivery/release-drill.md)
 
 ## Part III: core concepts
 
@@ -68,6 +72,7 @@ This edition follows the original six parts, five capability layers, and section
 - [Ten project records and multi-hardware templates](04-project-review.md)
 - [Adaptation record template](templates/adaptation-record.md)
 - [Experiment record template](templates/experiment-record.md)
+- [Deployment review template](templates/deployment-review.md)
 
 ## Part V: knowledge base organization
 
@@ -82,6 +87,7 @@ This edition follows the original six parts, five capability layers, and section
 - [Appendix A: common commands](appendices/commands.md)
 - [Appendix B: references and technical corrections](appendices/references.md)
 - [October 2026 sources, snapshots, and validation](evidence/2026-10-refresh.md)
+- [December 2026 sources and limitations](evidence/2026-12-review.md)
 - [Article, example, and framework mapping](evidence/chapter-sources.md)
 - [Historical test conditions and measurement notes](evidence/README.md)
 

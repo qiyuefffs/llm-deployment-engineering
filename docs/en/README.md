@@ -8,6 +8,13 @@ For LLM deployment, on-device inference, performance optimization, and service d
 
 **[Full contents](SUMMARY.md) · [Hardware examples](engineering/README.md) · [Environment and evidence conventions](00-preface.md) · [Standalone cases](../../cases/README.en.md) · [Repository home](../../README.en.md)**
 
+## Choose a task
+
+- [Plan a deployment](deployment-path.md) from hardware selection to a release decision.
+- [Review two CPU runs offline](practice/first-service/review-guide.md). Recompute the failed acceptance checks with Python alone.
+- [Calculate the KV budget](chapters/performance/capacity-lab.md) and compare it with the measured 224 MiB allocation.
+- [Rehearse a release and rollback](chapters/delivery/release-drill.md) and inspect the [evidence boundaries](evidence/2026-12-review.md).
+
 ## October 2026 deployment update
 
 [Current engines](chapters/frameworks/serving-engines.md) · [MTP](chapters/performance/speculative-decoding.md) · [DSpark procedure](chapters/performance/dspark.md) · [Quantization](chapters/models/quantization.md) · [PD/MoE](chapters/performance/disaggregated-serving.md) · [DGX Spark](chapters/hardware/dgx-spark.md).
@@ -120,4 +127,4 @@ Standalone case tutorials, scripts, inputs, screenshots, and results are stored 
 
 The 50 technical records preserve public procedures, versions, parameters, logs, and test tables. Private paths, node addresses, and credentials have been sanitized. Historical GPU/NPU measurements retain their original conditions; failures and missing evidence remain explicit. MUSA has no measured device results yet. Read the [technical corrections](appendices/references.md) alongside the framework diagram.
 
-Source edition updated: **2026-10-18**.
+Source edition updated: **2026-12-13**.

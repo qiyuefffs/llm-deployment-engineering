@@ -4,6 +4,8 @@
 
 [Contents](../../SUMMARY.md) · [General Chapter of Engineering Delivery](../../02-capability-layers/05-engineering-delivery.md) · [Environment and Transport](environment-operations.md)
 
+[Release and rollback drill](release-drill.md)
+
 ## Overview of this chapter
 
 The application sees the interface and the answer, and the engineer also needs to know if the request is in line, if the resources are insufficient, if the error has increased. This chapter combines API agreements, health, indicators, quality and acceptance testing to avoid a single snapshot of the successful launch of the service.

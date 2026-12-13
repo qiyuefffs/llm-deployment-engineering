@@ -5,7 +5,22 @@
 
 面向部署工程师，介绍从硬件与运行时、模型与量化、推理引擎，到性能优化和服务交付的通用知识。先理解每层软件负责什么、一次推理怎样执行，再进入平台配置与实际工程实例。
 
-## 从这里开始
+## 按任务开始
+
+| 你想解决的问题 | 先做这一步 |
+| --- | --- |
+| 接到部署需求，怎么选硬件和引擎？ | [按项目顺序做选型与验证](docs/01-deployment-foundations/deployment-path.md) |
+| 不装模型，能看懂一次失败的交付吗？ | [复核两次 CPU 实测](docs/01-deployment-foundations/practice/first-service/review-guide.md)，找出 2/3 功能通过和 HTTP 500 的证据 |
+| 模型文件能放下，长输入为什么还会失败？ | [计算 KV 预算并核对 224 MiB 的实际分配](docs/01-deployment-foundations/chapters/performance/capacity-lab.md) |
+| 怎样决定是否上线？ | [从准入检查到回滚](docs/01-deployment-foundations/chapters/delivery/release-drill.md) · [资料与验证范围](docs/01-deployment-foundations/evidence/2026-12-review.md) |
+
+在仓库根目录用 Python 3.10+ 复核公开数据，无需下载模型。退出码 0 代表记录一致，报告中 `exercise_passed=false` 保留了真实验收失败。
+
+```bash
+python docs/01-deployment-foundations/practice/first-service/review.py
+```
+
+## 按章节阅读
 
 | 内容 | 入口 | 说明 |
 | --- | --- | --- |
@@ -39,10 +54,10 @@ git clone https://github.com/qiyuefffs/llm-deployment-engineering.git
 cd llm-deployment-engineering
 ```
 
-源码和 Markdown 页面适合直接在 GitHub 阅读。`docs/01-deployment-foundations/book.html` 是可下载后离线检索的单文件版本；模型权重、缓存和运行日志不随仓库提交。
+源码和 Markdown 页面适合直接在 GitHub 阅读。`docs/01-deployment-foundations/book.html` 是可下载后离线检索的单文件版本；模型权重和缓存不随仓库提交，公开演练保留脱敏运行日志。
 
 ## 资料状态
 
 CPU 顺序演练有公开运行结果。GPU、NPU 和多机记录按原始测试条件保留，并在页面中标明历史测试、缺失证据和未验证项目；这些数字不能直接视为当前设备的保证值。MUSA 页面提供适配与验证流程，实测结果待补充。
 
-更新时间：**2026-10-18**
+更新时间：**2026-12-13**

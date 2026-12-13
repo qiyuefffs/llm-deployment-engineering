@@ -6,7 +6,20 @@
 
 A practical knowledge base for deployment engineers, covering hardware and runtimes, models and quantization, inference engines, performance optimization, and service delivery. Start with the role of each software layer and the inference execution path, then move on to platform configuration and engineering examples.
 
-## Start here
+## Choose a task
+
+- [Plan a deployment](docs/en/deployment-path.md) from hardware selection to a release decision.
+- [Review two CPU runs offline](docs/en/practice/first-service/review-guide.md). Recompute the failed acceptance checks with Python alone.
+- [Calculate the KV budget](docs/en/chapters/performance/capacity-lab.md) and compare it with the measured 224 MiB allocation.
+- [Rehearse a release and rollback](docs/en/chapters/delivery/release-drill.md) and inspect the [evidence boundaries](docs/en/evidence/2026-12-review.md).
+
+From the repository root with Python 3.10+, exit 0 means the evidence agrees. The saved exercise still fails acceptance.
+
+```bash
+python docs/01-deployment-foundations/practice/first-service/review.py
+```
+
+## Browse by chapter
 
 | Content | Entry point | What it covers |
 | --- | --- | --- |
@@ -48,4 +61,4 @@ The English edition shares executable code, input files, measurements, and scree
 
 The CPU walkthrough includes public results from an actual run. GPU, NPU, and multi-node records retain their original test conditions and identify historical tests, missing evidence, and unverified items. Their performance figures are not guarantees for another device or environment. The MUSA page provides an adaptation and validation procedure; device measurements are still pending.
 
-Source edition updated: **2026-10-18**.
+Source edition updated: **2026-12-13**.

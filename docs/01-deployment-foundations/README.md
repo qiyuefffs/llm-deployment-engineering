@@ -7,6 +7,15 @@
 
 **[完整目录](SUMMARY.md) · [硬件实例](engineering/README.md) · [环境与数据约定](00-preface.md) · [独立 Case](../../cases/README.md) · [仓库首页](../../README.md)**
 
+## 按任务开始
+
+| 你想解决的问题 | 先做这一步 |
+| --- | --- |
+| 接到部署需求，怎么选硬件和引擎？ | [按项目顺序做选型与验证](deployment-path.md) |
+| 不装模型，能看懂一次失败的交付吗？ | [复核两次 CPU 实测](practice/first-service/review-guide.md)，找出 2/3 功能通过和 HTTP 500 的证据 |
+| 模型文件能放下，长输入为什么还会失败？ | [计算 KV 预算并核对 224 MiB 的实际分配](chapters/performance/capacity-lab.md) |
+| 怎样决定是否上线？ | [从准入检查到回滚](chapters/delivery/release-drill.md) · [资料与验证范围](evidence/2026-12-review.md) |
+
 ## 2026-10 当前部署与优化
 
 按对应能力层阅读：[当前引擎](chapters/frameworks/serving-engines.md) · [MTP](chapters/performance/speculative-decoding.md) · [DSpark完整流程](chapters/performance/dspark.md) · [量化工程](chapters/models/quantization.md) · [PD与MoE](chapters/performance/disaggregated-serving.md) · [DGX Spark](chapters/hardware/dgx-spark.md)。
@@ -118,4 +127,4 @@ GitHub 阅读从本页和[完整目录](SUMMARY.md)进入。离线检索可下�
 
 50 份技术记录保留可公开的操作步骤、版本、参数、日志和测试表，私人路径、节点与认证信息脱敏。GPU/NPU 的历史成绩按原条件引用，缺失证据和失败保留说明；MUSA 尚无实测记录。框架图中的分类与简写以[技术修订](appendices/references.md)为准。
 
-更新时间：**2026-10-18**
+更新时间：**2026-12-13**

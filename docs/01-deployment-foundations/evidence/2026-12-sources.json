@@ -1,0 +1,48 @@
+{
+  "checked_on": "2026-12-13",
+  "kind": "documentation_and_source_snapshots",
+  "sources": [
+    {
+      "topic": "llama.cpp server flags",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b9557/tools/server/README.md",
+      "bytes": 93869,
+      "sha256": "42c3a9bf4770611fdfcf2cd576e6cedafc6e858afef86a5a76b7bf9af6bba3a9"
+    },
+    {
+      "topic": "Qwen3-0.6B attention dimensions",
+      "url": "https://huggingface.co/Qwen/Qwen3-0.6B/raw/c1899de289a04d12100db370d81485cdf75e47ca/config.json",
+      "bytes": 726,
+      "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+    },
+    {
+      "topic": "Qwen3-0.6B-GGUF model card",
+      "url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/raw/23749fefcc72300e3a2ad315e1317431b06b590a/README.md",
+      "bytes": 6236,
+      "sha256": "44adabae2153c3a7bb741b86fbffd48736bc95118831935fdfc4d3cc1854f2f5"
+    },
+    {
+      "topic": "vLLM capacity reporting",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/2365177ddda7714502e4df7a1669cc79c0a4dfd0/docs/serving/parallelism_scaling.md",
+      "bytes": 12112,
+      "sha256": "203ba5e178e74bd85514a47dd46134c02042e9aaac4b15909a94a4a0a0212b67"
+    },
+    {
+      "topic": "vLLM quantization compatibility",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/2365177ddda7714502e4df7a1669cc79c0a4dfd0/docs/features/quantization/README.md",
+      "bytes": 10042,
+      "sha256": "d8ada8aa981989733f7cdaad34e236acfc583832f61fea5210d2d6c77d952ddb"
+    },
+    {
+      "topic": "vLLM request goodput",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/2365177ddda7714502e4df7a1669cc79c0a4dfd0/vllm/benchmarks/serve.py",
+      "bytes": 92803,
+      "sha256": "69097d7900f07d5ebe1e8a6bf055f76c8d7dcc6f1b435b4a1700bf1d2f8e8cb0"
+    },
+    {
+      "topic": "llama.cpp KV allocation",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b9557/src/llama-kv-cache.cpp",
+      "bytes": 86200,
+      "sha256": "dd2ae0cf1a19e3abca6e2ff87a13de7859578f68de5b1c81677b0274e44eb89d"
+    }
+  ]
+}

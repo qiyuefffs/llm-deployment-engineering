@@ -4,6 +4,8 @@
 
 [总目录](../../SUMMARY.md) · [所属总章：性能优化](../../02-capability-layers/04-memory-performance.md) · [完整CPU实跑](../../practice/first-service/README.md)
 
+[离线复核：平均时延达标时逐条请求会怎样？](../../practice/first-service/review-guide.md)
+
 ## 本章概览
 
 性能测试首先要说清测什么：模型执行速度、单个用户等待，还是服务在多请求下的容量。同一个“token/s”，可能来自引擎、单请求decode或整个HTTP压测窗口。计时边界不同，数字就不能直接比较。

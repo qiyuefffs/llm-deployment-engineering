@@ -14,3 +14,13 @@ The build script reads the **Chinese** [contents](../docs/01-deployment-foundati
 Rebuild after changing the Chinese source documents; do not edit the generated HTML directly. The script does not connect to FlowUs, download models, upload a website, or modify standalone cases. Its only direct dependency is markdown-it-py, plus that package's dependencies. The reader does not load a CDN or external fonts.
 
 The [English edition](../docs/en/README.md) is available as Markdown with its own [contents](../docs/en/SUMMARY.md). The current build command does not generate an English offline reader.
+
+## Offline checks before committing
+
+Install the dependency above and rebuild the Chinese edition. Check both tables of contents, local links, heading anchors and the generated reader. The tests use saved CPU records and simulated streams. Both recorded runs should retain their failed acceptance decisions. Save new measurements separately.
+
+```bash
+python tools/check_docs.py
+python -m unittest discover -s tests -v
+python docs/01-deployment-foundations/examples/verify_records.py
+```

@@ -2,6 +2,8 @@
 
 [总目录](../../SUMMARY.md) · [工程交付总章](../../02-capability-layers/05-engineering-delivery.md) · [环境与运维](environment-operations.md)
 
+[上线检查与回滚演练](release-drill.md)
+
 ## 本章概览
 
 应用看到的是接口与答案，工程师还需要知道请求是否在排队、资源是否不足、错误是否增加。本章把API契约、健康、指标、质量与验收串起来，避免服务只有一个“启动成功”的截图。

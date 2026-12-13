@@ -6,6 +6,8 @@
 
 [Contents](../../SUMMARY.md) · [Subject: Performance optimization](../../02-capability-layers/04-memory-performance.md) · [Full CPU running](../../practice/first-service/README.md)
 
+[Check per-request latency and throughput offline](../../practice/first-service/review-guide.md)
+
 ## Overview of this chapter
 
 Performance testing first determines what: model execution speed, individual user waiting, or service capacity under multiple requests. The same token/s token may come from the engine, single request decode or entire HTTP load testing window. The time boundaries are different and the numbers cannot be directly compared.

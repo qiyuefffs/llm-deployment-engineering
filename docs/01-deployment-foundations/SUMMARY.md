@@ -5,9 +5,11 @@
 ## 总览与阅读入口
 
 - [知识体系首页与框架图](README.md)
+- [从部署需求到上线决定](deployment-path.md)
 - [工程资料约定与执行基线](00-preface.md)
 - [硬件部署适配与优化实例矩阵](engineering/README.md)
 - [CPU实例：固定模型、完整服务与实际验收](practice/first-service/README.md)
+- [离线复核：逐请求验收与达标吞吐](practice/first-service/review-guide.md)
 
 ## 第一部分：整体知识体系地图
 
@@ -46,6 +48,7 @@
   - [llama.cpp：构建、加载、接口与停止](chapters/frameworks/llama-cpp.md)
   - [OpenVINO：IR、GPU/NPU与语音工程](chapters/frameworks/openvino.md)
 - [第4层：显存与性能优化层（4.1—4.6）](02-capability-layers/04-memory-performance.md)
+  - [容量实验：从模型配置算到实际 KV 缓冲区](chapters/performance/capacity-lab.md)
   - [性能测试：负载、指标与工作点](chapters/performance/benchmarking.md)
   - [KV、缓存与调度](chapters/performance/cache-scheduling.md)
   - [多卡与多节点：容量、通信与收益](chapters/performance/parallelism.md)
@@ -56,6 +59,7 @@
 - [第5层：工程交付层（5.1—5.3）](02-capability-layers/05-engineering-delivery.md)
   - [环境封装、启停与回滚](chapters/delivery/environment-operations.md)
   - [API、监控与验收](chapters/delivery/api-monitoring.md)
+  - [上线检查与回滚演练](chapters/delivery/release-drill.md)
 
 ## 第三部分：核心概念解释库
 
@@ -66,6 +70,7 @@
 - [标准项目十项记录与多硬件模板](04-project-review.md)
 - [适配记录模板](templates/adaptation-record.md)
 - [实验记录模板](templates/experiment-record.md)
+- [部署项目复盘模板](templates/deployment-review.md)
 
 ## 第五部分：个人知识库目录设计
 
@@ -80,6 +85,7 @@
 - [附录A：常用命令](appendices/commands.md)
 - [附录B：参考资料与技术修订](appendices/references.md)
 - [2026-10资料核查、源码快照与验证状态](evidence/2026-10-refresh.md)
+- [2026-12 资料核查与证据边界](evidence/2026-12-review.md)
 - [文章、实例与五层框架映射](evidence/chapter-sources.md)
 - [历史工程条件与测量说明](evidence/README.md)
 

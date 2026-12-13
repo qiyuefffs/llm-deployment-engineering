@@ -1,0 +1,26 @@
+[
+  {
+    "concurrency": 1,
+    "requests": 4,
+    "successes": 4,
+    "failures": 0,
+    "duration_s": 2.39806150000004,
+    "generated_tokens": 128,
+    "output_token_per_s": 53.37644593351666,
+    "mean_ttft_s": 0.14278360000025714,
+    "mean_e2e_s": 0.5993258500000138,
+    "length_stops": 4
+  },
+  {
+    "concurrency": 2,
+    "requests": 4,
+    "successes": 4,
+    "failures": 0,
+    "duration_s": 1.5924893000001248,
+    "generated_tokens": 128,
+    "output_token_per_s": 80.37730614578696,
+    "mean_ttft_s": 0.19900897499951498,
+    "mean_e2e_s": 0.7921257749994766,
+    "length_stops": 4
+  }
+]
